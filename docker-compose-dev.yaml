@@ -1,0 +1,58 @@
+services:
+
+  client: 
+    build: 
+      context: ./client
+
+    environment:
+      NODE_ENV: development
+    depends_on:
+      - server
+    volumes:
+      - ./client:/client
+      - /client/node_modules
+    ports:
+     - "5000:3000"
+
+  server:
+    build:
+      context: ./server
+    
+    environment:
+      NODE_ENV: development
+    env_file:
+      - ./server/.env
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mariadb
+    volumes:
+      - ./server:/server
+      - /server/node_modules
+
+
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    volumes:
+      - ./config:/config
+      - /etc/localtime:/etc/localtime:ro
+    environment:
+      - TZ=Europe/Kyiv
+    restart: unless-stopped
+    network_mode: host
+
+  mariadb:
+    image: mariadb:latest
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: homeassistant
+      MYSQL_USER: ha_user
+      MYSQL_PASSWORD: strong_password
+    volumes:
+      - ./mariadb:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    
+
+    
