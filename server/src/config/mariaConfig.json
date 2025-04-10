@@ -1,0 +1,8 @@
+{
+  "development": {
+    "mysqlRootPassword": "rootpassword",
+    "mysqlDatabase": "homeassistant",
+    "mysqlUser": "user",
+    "mysqlPassword": "password"
+  }
+}

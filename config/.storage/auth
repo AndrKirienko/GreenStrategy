@@ -5,7 +5,7 @@
   "data": {
     "users": [
       {
-        "id": "b1319e7b29d84655888c44269cc70c35",
+        "id": "d78a3a722f9443fba4858c6747414579",
         "group_ids": [
           "system-read-only"
         ],
@@ -33,16 +33,16 @@
     "credentials": [],
     "refresh_tokens": [
       {
-        "id": "d1b32de087084d5fba42780509c9bfd4",
-        "user_id": "b1319e7b29d84655888c44269cc70c35",
+        "id": "d08151abeff3466790147620e4cc4fed",
+        "user_id": "d78a3a722f9443fba4858c6747414579",
         "client_id": null,
         "client_name": null,
         "client_icon": null,
         "token_type": "system",
-        "created_at": "2025-04-09T13:50:16.424482+00:00",
+        "created_at": "2025-04-10T13:57:00.915061+00:00",
         "access_token_expiration": 1800.0,
-        "token": "44135408bfd9058b30cb6b9c1660f3587e4d9e03d6a58b7f0870f4e87b8cebb2b0d0d628b901cf444d91ef0955edb6b80c08758f72095b9416a041679a4586c0",
-        "jwt_key": "4f8ce29494a58cd0cf52c3515f9245ad54a9b830aaa6838760d7e7ba3ec68ecd8fddda9061c1f996cba28a2358e267fddf3b2335c5ba891ff4454ed6e173309b",
+        "token": "f240332b220a050471193243a0de0ce6edb13177ac06a9bb7d5ab804e28a90384476be7dd309e2dacd800f174f0a0f54d3cc49d1d3c2365191e33fc553c67c5a",
+        "jwt_key": "c14b40c542a9fd61534d8192736a5f10f3a53467063925fc2b296fa4d07678ef39e136730de159edd5b1fbd08408d031f1c52dcb0420ebf3833b2ab68c8a130f",
         "last_used_at": null,
         "last_used_ip": null,
         "expire_at": null,

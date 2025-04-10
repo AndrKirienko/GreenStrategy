@@ -5,7 +5,7 @@
   "data": {
     "issues": [
       {
-        "created": "2025-04-09T13:50:16.201355+00:00",
+        "created": "2025-04-10T13:57:00.731041+00:00",
         "dismissed_version": null,
         "domain": "homeassistant",
         "is_persistent": false,

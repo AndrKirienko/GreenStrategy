@@ -1,7 +1,12 @@
-import GreenStrategyPage from './pages/GreenStrategyPage/GreenStrategyPage'
-import './reset.css'
+import React from 'react';
+import GreenStrategyPage from './pages/GreenStrategyPage/GreenStrategyPage';
+
 function App () {
-  return <GreenStrategyPage />
+  return (
+    <>
+      <GreenStrategyPage />
+    </>
+  );
 }
 
-export default App
+export default App;

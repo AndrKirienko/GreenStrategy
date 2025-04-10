@@ -19,4 +19,3 @@ RUN npm install
 RUN chown -R node:node /client/node_modules
 
 CMD npm start
-

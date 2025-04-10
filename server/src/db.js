@@ -1,4 +1,4 @@
-const mysql = require('mysql2/promise')
+const mysql = require('mysql2/promise');
 
 const createDBConnection = async () => {
   try {
@@ -7,13 +7,14 @@ const createDBConnection = async () => {
       user: process.env.DB_USER,
       password: process.env.DB_PASS,
       database: process.env.DB_NAME,
-    })
-    console.log('MariaDB connection')
-    return connection
+    });
+    console.log('MariaDB connection');
+    return connection;
   } catch (err) {
-    console.error('Error connect:', err.message)
-    throw err
+    console.log(process.env);
+    console.error('Error connect:', err);
+    throw err;
   }
-}
+};
 
-module.exports = createDBConnection
+module.exports = createDBConnection;

@@ -1,2 +1,0 @@
-2025-04-09 18:11:20.983 WARNING (Recorder) [homeassistant.components.recorder.util] The system could not validate that the sqlite3 database at //config/home-assistant_v2.db was shutdown cleanly
-2025-04-09 18:11:21.166 WARNING (Recorder) [homeassistant.components.recorder.util] Ended unfinished session (id=17 from 2025-04-09 15:08:19.778267)
