@@ -15,12 +15,10 @@ server.listen(PORT, () =>
   console.log(`Example app listening on port ${PORT}!`)
 );
 
-const init = async () => {
+(async () => {
   try {
     await createDBConnection();
   } catch (err) {
     console.error(err);
   }
-};
-
-init();
+})();
