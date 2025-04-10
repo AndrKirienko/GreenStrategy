@@ -10,10 +10,10 @@ const createDBConnection = async () => {
     });
     console.log('MariaDB connection');
     return connection;
-  } catch (err) {
+  } catch (error) {
     console.log(process.env);
-    console.error('Error connect:', err);
-    throw err;
+    console.error('Error connect:', error);
+    throw error;
   }
 };
 

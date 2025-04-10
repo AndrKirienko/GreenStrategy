@@ -12,7 +12,8 @@ module.exports.getHomeAssistantData = async (req, res, next) => {
       },
     });
     const data = await response.json();
-    res.json(data);
+
+    res.send({ data: data });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Ошибка получения данных' });

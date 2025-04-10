@@ -13,7 +13,7 @@ server.listen(PORT, () =>
 // (async () => {
 //   try {
 //     await createDBConnection();
-//   } catch (err) {
-//     console.error(err);
+//   } catch (error) {
+//     console.error(error);
 //   }
 // })();
