@@ -34,7 +34,7 @@ const homeAssistantSlice = createSlice({
     });
     builder.addCase(getHomeAssistantThunk.fulfilled, (state, { payload }) => {
       state.isFetching = false;
-      state.homeAssistantData = [...payload];
+      state.homeAssistantData = payload;
     });
     builder.addCase(getHomeAssistantThunk.rejected, (state, { payload }) => {
       state.isFetching = false;

@@ -12,7 +12,11 @@ module.exports.getHomeAssistantData = async (req, res, next) => {
     });
     const data = await response.json();
 
-    res.send({ data: data });
+    const forecast = data.find(
+      item => item.entity_id === 'weather.forecast_home_assistant'
+    );
+
+    res.send({ data: forecast });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Home Assistant request error' });
