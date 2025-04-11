@@ -26,6 +26,7 @@ function HomeAssistant ({ getHomeAssistantData, homeAssistantData }) {
   //     pressure_util,
   //   },
   // } = homeAssistantData;
+  const index = 3;
 
   return (
     <section className={styles.weatherContainer}>
@@ -63,9 +64,10 @@ function HomeAssistant ({ getHomeAssistantData, homeAssistantData }) {
         </span>
       </div>
       <div className={styles.weatherItemContainer}>
-        <span className={styles.weatherItemTitle}>UV-index: </span>
+        <span className={styles.weatherItemTitle}>Solar radiation: </span>
         <span className={styles.weatherItemData}>
-          <span>3.3</span>
+          <span>{index * 25} </span>
+          <span>W/m2</span>
         </span>
       </div>
       <div className={styles.weatherItemContainer}>

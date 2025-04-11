@@ -6,8 +6,10 @@ import OpenWeatherMap from '../../components/OpenWeatherMap/OpenWeatherMap';
 function GreenStrategyPage () {
   return (
     <div className={styles.container}>
-      <HomeAssistant />
-      <OpenWeatherMap />
+      <div className={styles.weatherContainer}>
+        <HomeAssistant />
+        <OpenWeatherMap />
+      </div>
     </div>
   );
 }
