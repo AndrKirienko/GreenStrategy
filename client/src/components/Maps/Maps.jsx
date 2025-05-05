@@ -7,6 +7,7 @@ import {
   Popup,
 } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
+import styles from './Maps.module.sass';
 
 function LocationHandler ({ onSave }) {
   const [tempMarker, setTempMarker] = useState(null);
@@ -30,17 +31,25 @@ function LocationHandler ({ onSave }) {
 
   const handledontSave = e => {
     e.stopPropagation();
-    setTempMarker(null); // зникає точка
+    setTempMarker(null);
   };
 
   return tempMarker ? (
     <Marker position={tempMarker}>
       <Popup>
         <div>
-          <p>Нова точка</p>
-          <button onClick={handleSave}>Зберегти</button>
-          <br />
-          <button onClick={handledontSave}>Не зберігати</button>
+          <p className={styles.titleNewPoint}>Нова точка</p>
+          <div className={styles.containerBtnPoint}>
+            <button className={styles.btnSavePoint} onClick={handleSave}>
+              Зберегти
+            </button>
+            <button
+              className={styles.btnDontSavePoint}
+              onClick={handledontSave}
+            >
+              Не зберігати
+            </button>
+          </div>
         </div>
       </Popup>
     </Marker>
@@ -49,8 +58,10 @@ function LocationHandler ({ onSave }) {
 
 function MyMap () {
   const [markers, setMarkers] = useState([]);
+  console.log(markers);
 
   const addMarker = latlng => {
+    console.log(latlng);
     setMarkers(prev => [...prev, latlng]);
   };
 
