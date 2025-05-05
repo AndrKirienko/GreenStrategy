@@ -11,43 +11,71 @@ import styles from './Maps.module.sass';
 
 function LocationHandler ({ onSave }) {
   const [tempMarker, setTempMarker] = useState(null);
+  const [sensor, setSensor] = useState('');
+  const [street, setStreet] = useState('');
 
   useMapEvents({
     click (e) {
-      setTempMarker(e.latlng);
+      if (!tempMarker) {
+        setTempMarker(e.latlng);
+      }
     },
     popupclose () {
       setTempMarker(null);
+      setSensor('');
+      setStreet('');
     },
   });
 
   const handleSave = e => {
     e.stopPropagation();
-    if (window.confirm('Зберегти точку?')) {
-      onSave(tempMarker);
-      setTempMarker(null);
+    if (!sensor || !street) {
+      alert('Заповніть всі поля');
+      return;
     }
+    onSave({
+      latlng: tempMarker,
+      sensor,
+      street,
+    });
+    setTempMarker(null);
+    setSensor('');
+    setStreet('');
   };
 
-  const handledontSave = e => {
+  const handleCancel = e => {
     e.stopPropagation();
     setTempMarker(null);
+    setSensor('');
+    setStreet('');
   };
 
   return tempMarker ? (
     <Marker position={tempMarker}>
       <Popup>
-        <div>
+        <div className={styles.containerPoint}>
           <p className={styles.titleNewPoint}>Нова точка</p>
+
           <div className={styles.containerBtnPoint}>
+            <input
+              className={styles.inputDataPoint}
+              type='text'
+              placeholder='Тип датчика'
+              value={sensor}
+              onChange={e => setSensor(e.target.value)}
+            />
+            <input
+              className={styles.inputDataPoint}
+              type='text'
+              placeholder='Назва вулиці, номер будинку'
+              value={street}
+              onChange={e => setStreet(e.target.value)}
+            />
             <button className={styles.btnSavePoint} onClick={handleSave}>
               Зберегти
             </button>
-            <button
-              className={styles.btnDontSavePoint}
-              onClick={handledontSave}
-            >
-              Не зберігати
+            <button className={styles.btnDontSavePoint} onClick={handleCancel}>
+              Скасувати
             </button>
           </div>
         </div>
@@ -58,27 +86,32 @@ function LocationHandler ({ onSave }) {
 
 function MyMap () {
   const [markers, setMarkers] = useState([]);
-  console.log(markers);
 
-  const addMarker = latlng => {
-    console.log(latlng);
-    setMarkers(prev => [...prev, latlng]);
+  const addMarker = data => {
+    setMarkers(prev => [...prev, data]);
   };
 
   const center = [47.817702671753224, 35.184226301762976];
+
   return (
-    <MapContainer
-      center={center}
-      zoom={30}
-      style={{ height: '500px' }}
-      scrollWheelZoom={false}
-    >
+    <MapContainer center={center} zoom={30} style={{ height: '500px' }}>
       <TileLayer url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png' />
       <LocationHandler onSave={addMarker} />
 
-      {markers.map((pos, idx) => (
-        <Marker key={idx} position={pos}>
-          <Popup>Збережена точка</Popup>
+      {markers.map((marker, idx) => (
+        <Marker key={idx} position={marker.latlng}>
+          <Popup>
+            <div className={styles.containerSavePoint}>
+              <div className={styles.valuePoint}>
+                <p className={styles.titleValuePoint}>Датчик:</p>{' '}
+                {marker.sensor}
+              </div>
+              <div className={styles.valuePoint}>
+                <p className={styles.titleValuePoint}>Вулиця:</p>{' '}
+                {marker.street}
+              </div>
+            </div>
+          </Popup>
         </Marker>
       ))}
     </MapContainer>

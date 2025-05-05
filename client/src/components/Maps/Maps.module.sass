@@ -1,14 +1,22 @@
+.containerPoint
+	width: 300px
+
 .titleNewPoint
-	font-size: 20px
+	font-size: 18px
 	text-align: center
 
 .containerBtnPoint
 	display: flex
 	flex-direction: column
-	gap: 1rem
+	gap: 10px
+
+.inputDataPoint
+	border: 1px solid #c9c9c9
+	border-radius: 5px
+	padding: 4px
 
 %btnPoint
-	font-size: 18px
+	font-size: 1rem
 	padding: 4px
 	border-radius: 5px
 
@@ -19,3 +27,18 @@
 .btnDontSavePoint
 	@extend %btnPoint
 	background-color: #ff7171
+
+.containerSavePoint
+	@extend .containerPoint
+	display: flex
+	flex-direction: column
+	gap: 5px
+	font-size: 1rem
+
+.valuePoint
+	display: flex
+	gap: 5px
+
+.titleValuePoint
+	margin: 0 0
+	font-weight: 600
