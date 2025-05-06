@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   MapContainer,
   TileLayer,
@@ -6,8 +6,10 @@ import {
   useMapEvents,
   Popup,
 } from 'react-leaflet';
+import { connect } from 'react-redux';
 import 'leaflet/dist/leaflet.css';
 import styles from './Maps.module.sass';
+import { getPointsThunk } from '../../store/slices/pointsSlice';
 
 function LocationHandler ({ onSave }) {
   const [tempMarker, setTempMarker] = useState(null);
@@ -84,8 +86,10 @@ function LocationHandler ({ onSave }) {
   ) : null;
 }
 
-function MyMap () {
-  const [markers, setMarkers] = useState([]);
+function Map ({ getPoints, points }) {
+  useEffect(() => {
+    getPoints();
+  }, [getPoints]);
 
   const addMarker = data => {
     setMarkers(prev => [...prev, data]);
@@ -94,12 +98,17 @@ function MyMap () {
   const center = [47.817702671753224, 35.184226301762976];
 
   return (
-    <MapContainer center={center} zoom={30} style={{ height: '500px' }}>
+    <MapContainer
+      center={center}
+      zoom={30}
+      scrollWheelZoom={false}
+      style={{ height: '500px' }}
+    >
       <TileLayer url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png' />
       <LocationHandler onSave={addMarker} />
 
-      {markers.map((marker, idx) => (
-        <Marker key={idx} position={marker.latlng}>
+      {points.map((marker, idx) => (
+        <Marker key={idx} position={marker.position}>
           <Popup>
             <div className={styles.containerSavePoint}>
               <div className={styles.valuePoint}>
@@ -118,4 +127,10 @@ function MyMap () {
   );
 }
 
-export default MyMap;
+const mapStateToProps = ({ points }) => points;
+
+const mapDispatchToProps = dispatch => ({
+  getPoints: () => dispatch(getPointsThunk()),
+});
+
+export default connect(mapStateToProps, mapDispatchToProps)(Map);
