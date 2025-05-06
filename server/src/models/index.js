@@ -14,8 +14,7 @@ mongoose
   .catch(err => console.error('MongoDB connection error:', err));
 
 const db = {};
-//db.Catalog = require('./Catalog');
-// Подключи другие модели по аналогии
+db.Point = require('./Point');
 db.mongoose = mongoose;
 
 module.exports = db;
