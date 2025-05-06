@@ -23,6 +23,18 @@ export const getPointsThunk = createAsyncThunk(
   }
 );
 
+export const createPointThunk = createAsyncThunk(
+  `${POINT_NAME}/create`,
+  async (payload, { dispatch, rejectWithValue }) => {
+    try {
+      await httpApi.createPoint(payload);
+      dispatch(getPointsThunk());
+    } catch (error) {
+      return rejectWithValue(error);
+    }
+  }
+);
+
 const pointSlice = createSlice({
   name: POINT_NAME,
   initialState,
@@ -37,6 +49,16 @@ const pointSlice = createSlice({
       state.points = payload;
     });
     builder.addCase(getPointsThunk.rejected, (state, { payload }) => {
+      state.isFetching = false;
+      state.error = payload;
+    });
+    builder.addCase(createPointThunk.pending, state => {
+      state.isFetching = true;
+    });
+    builder.addCase(createPointThunk.fulfilled, state => {
+      state.isFetching = false;
+    });
+    builder.addCase(createPointThunk.rejected, (state, { payload }) => {
       state.isFetching = false;
       state.error = payload;
     });

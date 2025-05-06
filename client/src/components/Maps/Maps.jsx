@@ -9,9 +9,12 @@ import {
 import { connect } from 'react-redux';
 import 'leaflet/dist/leaflet.css';
 import styles from './Maps.module.sass';
-import { getPointsThunk } from '../../store/slices/pointsSlice';
+import {
+  createPointThunk,
+  getPointsThunk,
+} from '../../store/slices/pointsSlice';
 
-function LocationHandler ({ onSave }) {
+function LocationHandler ({ onSave, createPoint }) {
   const [tempMarker, setTempMarker] = useState(null);
   const [sensor, setSensor] = useState('');
   const [street, setStreet] = useState('');
@@ -23,26 +26,30 @@ function LocationHandler ({ onSave }) {
       }
     },
     popupclose () {
-      setTempMarker(null);
-      setSensor('');
-      setStreet('');
+      resetForm();
     },
   });
 
-  const handleSave = e => {
+  const resetForm = () => {
+    setTempMarker(null);
+    setSensor('');
+    setStreet('');
+  };
+
+  const handleSave = async e => {
     e.stopPropagation();
     if (!sensor || !street) {
       alert('Заповніть всі поля');
       return;
     }
-    onSave({
-      latlng: tempMarker,
+    const newPoint = {
+      position: tempMarker,
       sensor,
       street,
-    });
-    setTempMarker(null);
-    setSensor('');
-    setStreet('');
+    };
+
+    await createPoint(newPoint);
+    resetForm();
   };
 
   const handleCancel = e => {
@@ -86,14 +93,10 @@ function LocationHandler ({ onSave }) {
   ) : null;
 }
 
-function Map ({ getPoints, points }) {
+function Map ({ getPoints, points, createPoint }) {
   useEffect(() => {
     getPoints();
   }, [getPoints]);
-
-  const addMarker = data => {
-    setMarkers(prev => [...prev, data]);
-  };
 
   const center = [47.817702671753224, 35.184226301762976];
 
@@ -105,7 +108,10 @@ function Map ({ getPoints, points }) {
       style={{ height: '500px' }}
     >
       <TileLayer url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png' />
-      <LocationHandler onSave={addMarker} />
+      <LocationHandler
+        // onSave={addMarker}
+        createPoint={createPoint}
+      />
 
       {points.map((marker, idx) => (
         <Marker key={idx} position={marker.position}>
@@ -131,6 +137,7 @@ const mapStateToProps = ({ points }) => points;
 
 const mapDispatchToProps = dispatch => ({
   getPoints: () => dispatch(getPointsThunk()),
+  createPoint: payload => dispatch(createPointThunk(payload)),
 });
 
 export default connect(mapStateToProps, mapDispatchToProps)(Map);
