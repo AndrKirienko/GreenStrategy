@@ -11,8 +11,8 @@ module.exports.getPoints = async (req, res, next) => {
 
 module.exports.createPoint = async (req, res, next) => {
   try {
-    await Point.create(req.body);
-    res.status(201).end();
+    const createPoint = await Point.create(req.body);
+    res.status(201).send({ data: createPoint });
   } catch (error) {
     next(error);
   }
@@ -26,7 +26,7 @@ module.exports.deletePoint = async (req, res, next) => {
       return res.status(404).send({ message: 'Point not found' });
     }
 
-    res.status(200).end();
+    res.status(200).send({ data: deletePoint });
   } catch (error) {
     next(error);
   }

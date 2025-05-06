@@ -37,6 +37,20 @@ export const createPointThunk = createAsyncThunk(
   }
 );
 
+export const deletePointThunk = createAsyncThunk(
+  `${POINT_NAME}/delete`,
+  async (payload, { dispatch, rejectWithValue }) => {
+    try {
+      const {
+        data: { data },
+      } = await httpApi.deletePoint(payload);
+      return data;
+    } catch (error) {
+      return rejectWithValue(error);
+    }
+  }
+);
+
 const pointSlice = createSlice({
   name: POINT_NAME,
   initialState,
@@ -48,7 +62,6 @@ const pointSlice = createSlice({
     });
     builder.addCase(getPointsThunk.fulfilled, (state, { payload }) => {
       state.isFetching = false;
-      console.log(payload);
       state.points = payload;
     });
     builder.addCase(getPointsThunk.rejected, (state, { payload }) => {
@@ -64,6 +77,21 @@ const pointSlice = createSlice({
       state.points.push(payload);
     });
     builder.addCase(createPointThunk.rejected, (state, { payload }) => {
+      state.isFetching = false;
+      state.error = payload;
+    });
+
+    builder.addCase(deletePointThunk.pending, state => {
+      state.isFetching = true;
+    });
+    builder.addCase(
+      deletePointThunk.fulfilled,
+      (state, { payload: { _id } }) => {
+        state.isFetching = false;
+        state.points = state.points.filter(point => point._id !== _id);
+      }
+    );
+    builder.addCase(deletePointThunk.rejected, (state, { payload }) => {
       state.isFetching = false;
       state.error = payload;
     });

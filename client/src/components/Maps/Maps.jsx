@@ -5,16 +5,18 @@ import {
   Marker,
   useMapEvents,
   Popup,
+  useMap,
 } from 'react-leaflet';
 import { connect } from 'react-redux';
 import 'leaflet/dist/leaflet.css';
 import styles from './Maps.module.sass';
 import {
   createPointThunk,
+  deletePointThunk,
   getPointsThunk,
 } from '../../store/slices/pointsSlice';
 
-function LocationHandler ({ onSave, createPoint }) {
+function LocationHandler ({ createPoint }) {
   const [tempMarker, setTempMarker] = useState(null);
   const [sensor, setSensor] = useState('');
   const [street, setStreet] = useState('');
@@ -93,7 +95,41 @@ function LocationHandler ({ onSave, createPoint }) {
   ) : null;
 }
 
-function Map ({ getPoints, points, createPoint }) {
+function Points ({ deletePoint, points }) {
+  const map = useMap();
+
+  const handleDelete = async id => {
+    map.closePopup();
+    await deletePoint(id);
+  };
+  return (
+    <>
+      {points.map((marker, idx) => (
+        <Marker key={idx} position={marker.position}>
+          <Popup>
+            <div className={styles.containerSavePoint}>
+              <div className={styles.valuePoint}>
+                <p className={styles.titleValuePoint}>Датчик:</p>{' '}
+                {marker.sensor}
+              </div>
+              <div className={styles.valuePoint}>
+                <p className={styles.titleValuePoint}>Вулиця:</p>{' '}
+                {marker.street}
+              </div>
+              <button
+                className={styles.btnDontSavePoint}
+                onClick={() => handleDelete(marker._id)}
+              >
+                Видалити
+              </button>
+            </div>
+          </Popup>
+        </Marker>
+      ))}
+    </>
+  );
+}
+function Map ({ getPoints, points, createPoint, deletePoint }) {
   useEffect(() => {
     getPoints();
   }, [getPoints]);
@@ -108,27 +144,8 @@ function Map ({ getPoints, points, createPoint }) {
       style={{ height: '500px' }}
     >
       <TileLayer url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png' />
-      <LocationHandler
-        // onSave={addMarker}
-        createPoint={createPoint}
-      />
-
-      {points.map((marker, idx) => (
-        <Marker key={idx} position={marker.position}>
-          <Popup>
-            <div className={styles.containerSavePoint}>
-              <div className={styles.valuePoint}>
-                <p className={styles.titleValuePoint}>Датчик:</p>{' '}
-                {marker.sensor}
-              </div>
-              <div className={styles.valuePoint}>
-                <p className={styles.titleValuePoint}>Вулиця:</p>{' '}
-                {marker.street}
-              </div>
-            </div>
-          </Popup>
-        </Marker>
-      ))}
+      <LocationHandler createPoint={createPoint} />
+      <Points deletePoint={deletePoint} points={points} />
     </MapContainer>
   );
 }
@@ -138,6 +155,7 @@ const mapStateToProps = ({ points }) => points;
 const mapDispatchToProps = dispatch => ({
   getPoints: () => dispatch(getPointsThunk()),
   createPoint: payload => dispatch(createPointThunk(payload)),
+  deletePoint: payload => dispatch(deletePointThunk(payload)),
 });
 
 export default connect(mapStateToProps, mapDispatchToProps)(Map);
