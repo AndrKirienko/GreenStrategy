@@ -1,2 +1,17 @@
 GET http://localhost:3000/api/point 
 ###
+
+POST http://localhost:3000/api/point
+Content-Type: application/json
+
+{
+	"position": {
+   	"lat": 47.817702671754226,
+    "lng": 35.184226301779975
+	},
+	"sensor": "temp70",
+	"street": "srt70"
+}
+
+###
+DELETE http://localhost:3000/api/point/6819f930599ad12647ec5e52
