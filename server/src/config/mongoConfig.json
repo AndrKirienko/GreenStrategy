@@ -1,0 +1,5 @@
+{
+	"database": "green-strategy-db",
+	"host": "mongodb",
+	"port": 27017
+}

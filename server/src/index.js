@@ -2,6 +2,7 @@ const http = require('http');
 require('dotenv').config();
 const app = require('./app');
 const createDBConnection = require('./db');
+require('./models');
 
 const PORT = process.env.PORT || 3000;
 
