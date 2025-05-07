@@ -140,8 +140,9 @@ function Map ({ getPoints, points, createPoint, deletePoint }) {
     <MapContainer
       center={center}
       zoom={30}
-      scrollWheelZoom={false}
-      style={{ height: '500px' }}
+			scrollWheelZoom={false}
+			className={styles.mapContainer}
+      // style={{ height: '500px', zIndex: '1' }}
     >
       <TileLayer url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png' />
       <LocationHandler createPoint={createPoint} />
