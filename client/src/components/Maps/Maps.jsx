@@ -143,7 +143,11 @@ function Map ({ getPoints, points, createPoint, deletePoint }) {
       scrollWheelZoom={false}
       style={{ height: '500px' }}
     >
-      <TileLayer url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png' />
+      <TileLayer
+        url='https://api.maptiler.com/maps/streets/256/{z}/{x}/{y}.png?key=Pjdz3Qkxjjbu2dSH1vBE'
+        // url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
+      />
+
       <LocationHandler createPoint={createPoint} />
       <Points deletePoint={deletePoint} points={points} />
     </MapContainer>
