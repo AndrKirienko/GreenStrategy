@@ -12,9 +12,9 @@ function GreenStrategyPage () {
         <HomeAssistant />
         {/* <OpenWeatherMap /> */}
       </div>
-      {/* <div>
+      <div>
         <Graphs />
-      </div> */}
+      </div>
       <div>
         <Maps />
       </div>
