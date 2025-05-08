@@ -8,11 +8,11 @@ import Maps from '../../components/Maps/Maps';
 function GreenStrategyPage () {
   return (
     <div className={styles.container}>
-      {/* <div className={styles.weatherContainer}>
+      <div className={styles.weatherContainer}>
         <HomeAssistant />
-        <OpenWeatherMap />
+        {/* <OpenWeatherMap /> */}
       </div>
-      <div>
+      {/* <div>
         <Graphs />
       </div> */}
       <div>

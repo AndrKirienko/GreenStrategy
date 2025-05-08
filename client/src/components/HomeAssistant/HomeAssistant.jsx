@@ -8,75 +8,83 @@ function HomeAssistant ({ getHomeAssistantData, homeAssistantData }) {
   useEffect(() => {
     getHomeAssistantData();
   }, []);
-  // console.log(homeAssistantData);
-  // const {
-  //   state,
-  //   last_updated,
-  //   attributes: {
-  //     temperature,
-  //     temperature_unit,
-  //     wind_speed,
-  //     wind_bearing,
-  //     wind_speed_util,
-  //     cloud_coverage,
-  //     uv_index,
-  //     dew_point,
-  //     precipitation_util,
-  //     pressure,
-  //     pressure_util,
-  //   },
-  // } = homeAssistantData;
-  const index = 3;
+
+  const {
+    state = null,
+    last_updated = null,
+    attributes: {
+      temperature = null,
+      temperature_unit = null,
+      wind_speed = null,
+      wind_bearing = null,
+      wind_speed_unit = null,
+      cloud_coverage = null,
+      uv_index = null,
+      dew_point = null,
+      precipitation_unit = null,
+      pressure = null,
+      pressure_unit = null,
+    } = {},
+  } = homeAssistantData || {};
 
   return (
     <section className={styles.weatherContainer}>
-      <h2 className={styles.weatherTitle}>Home Assistant</h2>
-      {/* <div>
-        <span>Temperature: </span>
-        <span>{temperature}</span>
-        <span>{temperature_unit}</span>
-      </div>
-      <div>
-        <span>Wind speed: </span>
-        <span>{wind_speed}</span>
-        <span>{wind_speed_util}</span>
-      </div>
-      <div>
-        <span>UV-index: </span>
-        <span>{uv_index}</span>
-      </div>
-      <div>
-        <span>Last updated: </span>
-        <span>{format(new Date(last_updated), 'dd.MM.yyyy HH:mm')}</span>
-      </div> */}
+      <h2 className={styles.weatherTitle}>
+        Home Assistant
+        <p className={styles.weatherState}>{state}</p>
+      </h2>
       <div className={styles.weatherItemContainer}>
         <span className={styles.weatherItemTitle}>Temperature: </span>
         <span className={styles.weatherItemData}>
-          <span>7</span>
-          <span>°C</span>
+          <span>{temperature}</span>
+          <span>{temperature_unit}</span>
         </span>
       </div>
       <div className={styles.weatherItemContainer}>
         <span className={styles.weatherItemTitle}>Wind speed: </span>
         <span className={styles.weatherItemData}>
-          <span>20.2</span>
-          <span>km/h</span>
+          <span>{wind_speed}</span>
+          <span>{wind_speed_unit}</span>
+        </span>
+      </div>
+      <div className={styles.weatherItemContainer}>
+        <span className={styles.weatherItemTitle}>Wind bearing: </span>
+        <span className={styles.weatherItemData}>
+          <span>{wind_bearing}</span>
+          <span>°</span>
+        </span>
+      </div>
+      <div className={styles.weatherItemContainer}>
+        <span className={styles.weatherItemTitle}>Cloud coverage: </span>
+        <span className={styles.weatherItemData}>
+          <span>{cloud_coverage}</span>
         </span>
       </div>
       <div className={styles.weatherItemContainer}>
         <span className={styles.weatherItemTitle}>Solar radiation: </span>
         <span className={styles.weatherItemData}>
-          <span>{index * 25} </span>
+          <span>{uv_index * 25} </span>
           <span>W/m2</span>
+        </span>
+      </div>
+      <div className={styles.weatherItemContainer}>
+        <span className={styles.weatherItemTitle}>Dew point: </span>
+        <span className={styles.weatherItemData}>
+          <span>{dew_point} </span>
+          <span>{precipitation_unit} </span>
+        </span>
+      </div>
+      <div className={styles.weatherItemContainer}>
+        <span className={styles.weatherItemTitle}>Pressure: </span>
+        <span className={styles.weatherItemData}>
+          <span>{pressure} </span>
+          <span>{pressure_unit} </span>
         </span>
       </div>
       <div className={styles.weatherItemContainer}>
         <span className={styles.weatherItemTitle}>Last updated: </span>
         <span className={styles.weatherItemData}>
-          {format(
-            new Date('2025-04-11T10:01:53.772865+00:00'),
-            'dd.MM.yyyy HH:mm'
-          )}
+          {format(new Date(last_updated), 'dd.MM.yyyy HH:mm')}
         </span>
       </div>
     </section>
