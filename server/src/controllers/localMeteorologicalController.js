@@ -16,7 +16,33 @@ module.exports.getLocalMeteorologicalData = async (req, res, next) => {
       item => item.entity_id === 'weather.forecast_home_assistant'
     );
 
-    res.send({ data: forecast });
+    const { state = null, last_updated = null, attributes = {} } = forecast;
+
+    const {
+      temperature = null,
+      wind_speed = null,
+      wind_bearing = null,
+      cloud_coverage = null,
+      uv_index = null,
+      dew_point = null,
+      pressure = null,
+    } = attributes;
+
+    res.send({
+      data: {
+        state,
+        last_updated,
+        attributes: {
+          temperature,
+          wind_speed,
+          wind_bearing,
+          cloud_coverage,
+          uv_index,
+          dew_point,
+          pressure,
+        },
+      },
+    });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Local Meteorological request error' });

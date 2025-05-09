@@ -4,6 +4,7 @@ import { format } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import styles from './LocalMeteorological.module.sass';
 import { getLocalMeteorologicalThunk } from '../../store/slices/localMeteorologicalSlice';
+import StateWeather from './StateWeather/StateWeather';
 
 function LocalMeteorological ({
   getLocalMeteorologicalData,
@@ -15,20 +16,16 @@ function LocalMeteorological ({
   }, []);
 
   const {
-    state = null,
+    state,
     last_updated = null,
     attributes: {
-      temperature = null,
-      temperature_unit = null,
-      wind_speed = null,
-      wind_bearing = null,
-      wind_speed_unit = null,
-      cloud_coverage = null,
-      uv_index = null,
-      dew_point = null,
-      precipitation_unit = null,
-      pressure = null,
-      pressure_unit = null,
+      temperature,
+      wind_speed,
+      wind_bearing,
+      cloud_coverage,
+      uv_index,
+      dew_point,
+      pressure,
     } = {},
   } = localMeteorologicalData || {};
 
@@ -36,7 +33,9 @@ function LocalMeteorological ({
     <section className={styles.weatherContainer}>
       <h2 className={styles.weatherTitle}>
         {t('localTitle')}
-        <p className={styles.weatherState}>{state}</p>
+        <p className={styles.weatherState}>
+          <StateWeather state={state} />
+        </p>
       </h2>
       <div className={styles.weatherItemContainer}>
         <span className={styles.weatherItemTitle}>{t('temperature')}: </span>
