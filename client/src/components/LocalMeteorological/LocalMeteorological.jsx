@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { connect } from 'react-redux';
 import { format } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 import styles from './LocalMeteorological.module.sass';
 import { getLocalMeteorologicalThunk } from '../../store/slices/localMeteorologicalSlice';
 
@@ -8,6 +9,7 @@ function LocalMeteorological ({
   getLocalMeteorologicalData,
   localMeteorologicalData,
 }) {
+  const { t } = useTranslation();
   useEffect(() => {
     getLocalMeteorologicalData();
   }, []);
@@ -33,59 +35,59 @@ function LocalMeteorological ({
   return (
     <section className={styles.weatherContainer}>
       <h2 className={styles.weatherTitle}>
-        Local Meteorological Data
+        {t('localTitle')}
         <p className={styles.weatherState}>{state}</p>
       </h2>
       <div className={styles.weatherItemContainer}>
-        <span className={styles.weatherItemTitle}>Temperature: </span>
+        <span className={styles.weatherItemTitle}>{t('temperature')}: </span>
         <span className={styles.weatherItemData}>
           <span>{temperature}</span>
-          <span>{temperature_unit}</span>
+          <span>{t('temperatureUnit')}</span>
         </span>
       </div>
       <div className={styles.weatherItemContainer}>
-        <span className={styles.weatherItemTitle}>Wind speed: </span>
+        <span className={styles.weatherItemTitle}>{t('windSpeed')}: </span>
         <span className={styles.weatherItemData}>
           <span>{wind_speed}</span>
-          <span>{wind_speed_unit}</span>
+          <span>{t('windSpeedUnit')}</span>
         </span>
       </div>
       <div className={styles.weatherItemContainer}>
-        <span className={styles.weatherItemTitle}>Wind bearing: </span>
+        <span className={styles.weatherItemTitle}>{t('windBearing')}: </span>
         <span className={styles.weatherItemData}>
           <span>{wind_bearing}</span>
-          <span>°</span>
+          <span>{t('windBearingUnit')}</span>
         </span>
       </div>
       <div className={styles.weatherItemContainer}>
-        <span className={styles.weatherItemTitle}>Cloud coverage: </span>
+        <span className={styles.weatherItemTitle}>{t('cloudCoverage')}: </span>
         <span className={styles.weatherItemData}>
           <span>{cloud_coverage}</span>
         </span>
       </div>
       <div className={styles.weatherItemContainer}>
-        <span className={styles.weatherItemTitle}>Solar radiation: </span>
+        <span className={styles.weatherItemTitle}>{t('solarRadiation')}: </span>
         <span className={styles.weatherItemData}>
           <span>{uv_index * 25} </span>
-          <span>W/m2</span>
+          <span>{t('solarRadiationUnit')}</span>
         </span>
       </div>
       <div className={styles.weatherItemContainer}>
-        <span className={styles.weatherItemTitle}>Dew point: </span>
+        <span className={styles.weatherItemTitle}>{t('dewPoint')}: </span>
         <span className={styles.weatherItemData}>
           <span>{dew_point} </span>
-          <span>{precipitation_unit} </span>
+          <span>{t('dewPointUnit')}</span>
         </span>
       </div>
       <div className={styles.weatherItemContainer}>
-        <span className={styles.weatherItemTitle}>Pressure: </span>
+        <span className={styles.weatherItemTitle}>{t('pressure')}: </span>
         <span className={styles.weatherItemData}>
           <span>{pressure} </span>
-          <span>{pressure_unit} </span>
+          <span>{t('pressureUnit')} </span>
         </span>
       </div>
       <div className={styles.weatherItemContainer}>
-        <span className={styles.weatherItemTitle}>Last updated: </span>
+        <span className={styles.weatherItemTitle}>{t('lastUpdated')}: </span>
         <span className={styles.weatherItemData}>
           {format(new Date(last_updated), 'dd.MM.yyyy HH:mm')}
         </span>
