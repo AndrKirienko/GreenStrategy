@@ -1,12 +1,15 @@
 import React, { useEffect } from 'react';
 import { connect } from 'react-redux';
 import { format } from 'date-fns';
-import styles from './HomeAssistant.module.sass';
-import { getHomeAssistantThunk } from '../../store/slices/homeAssistantSlice';
+import styles from './LocalMeteorological.module.sass';
+import { getLocalMeteorologicalThunk } from '../../store/slices/localMeteorologicalSlice';
 
-function HomeAssistant ({ getHomeAssistantData, homeAssistantData }) {
+function LocalMeteorological ({
+  getLocalMeteorologicalData,
+  localMeteorologicalData,
+}) {
   useEffect(() => {
-    getHomeAssistantData();
+    getLocalMeteorologicalData();
   }, []);
 
   const {
@@ -25,12 +28,12 @@ function HomeAssistant ({ getHomeAssistantData, homeAssistantData }) {
       pressure = null,
       pressure_unit = null,
     } = {},
-  } = homeAssistantData || {};
+  } = localMeteorologicalData || {};
 
   return (
     <section className={styles.weatherContainer}>
       <h2 className={styles.weatherTitle}>
-        Home Assistant
+        Local Meteorological Data
         <p className={styles.weatherState}>{state}</p>
       </h2>
       <div className={styles.weatherItemContainer}>
@@ -91,10 +94,14 @@ function HomeAssistant ({ getHomeAssistantData, homeAssistantData }) {
   );
 }
 
-const mapStateToProps = ({ homeAssistantData }) => homeAssistantData;
+const mapStateToProps = ({ localMeteorologicalData }) =>
+  localMeteorologicalData;
 
 const mapDispatchToProps = dispatch => ({
-  getHomeAssistantData: () => dispatch(getHomeAssistantThunk()),
+  getLocalMeteorologicalData: () => dispatch(getLocalMeteorologicalThunk()),
 });
 
-export default connect(mapStateToProps, mapDispatchToProps)(HomeAssistant);
+export default connect(
+  mapStateToProps,
+  mapDispatchToProps
+)(LocalMeteorological);

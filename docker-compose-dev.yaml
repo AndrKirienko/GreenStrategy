@@ -32,7 +32,7 @@ services:
       - /server/node_modules
 
   homeassistant:
-    container_name: homeassistant
+    container_name: localMeteorological
     image: ghcr.io/home-assistant/home-assistant:stable
     volumes:
       - ./config:/config
