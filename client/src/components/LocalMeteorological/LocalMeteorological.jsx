@@ -4,7 +4,7 @@ import { format } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import styles from './LocalMeteorological.module.sass';
 import { getLocalMeteorologicalThunk } from '../../store/slices/localMeteorologicalSlice';
-import StateWeather from './StateWeather/StateWeather';
+import StateWeather from './LocalStateWeather/LocalStateWeather';
 
 function LocalMeteorological ({
   getLocalMeteorologicalData,
@@ -62,6 +62,7 @@ function LocalMeteorological ({
         <span className={styles.weatherItemTitle}>{t('cloudCoverage')}: </span>
         <span className={styles.weatherItemData}>
           <span>{cloud_coverage}</span>
+          <span>{t('cloudCoverageUnit')}</span>
         </span>
       </div>
       <div className={styles.weatherItemContainer}>

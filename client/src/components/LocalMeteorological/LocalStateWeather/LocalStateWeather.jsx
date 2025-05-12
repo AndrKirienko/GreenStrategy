@@ -18,7 +18,7 @@ import { TiWeatherDownpour } from 'react-icons/ti';
 import { RiSnowyLine } from 'react-icons/ri';
 import { BsCloudLightningRain } from 'react-icons/bs';
 import { IoMdRainy } from 'react-icons/io';
-import styles from './StateWeather.module.sass';
+import styles from './LocalStateWeather.module.sass';
 
 function StateWeather ({ state }) {
   const { t } = useTranslation();
@@ -137,7 +137,7 @@ function StateWeather ({ state }) {
     }
   };
 
-  return <div>{stateWeather(state)} </div>;
+  return <>{stateWeather(state)} </>;
 }
 
 export default StateWeather;
