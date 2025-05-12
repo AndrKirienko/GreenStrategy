@@ -27,7 +27,7 @@ function GreenStrategyPage () {
       </div>
       <div className={styles.weatherContainer}>
         <LocalMeteorological />
-        {/* <OpenWeatherMap /> */}
+        <OpenWeatherMap />
       </div>
       <div>{/* <Graphs /> */}</div>
       <div>
