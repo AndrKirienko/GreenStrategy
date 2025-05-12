@@ -17,6 +17,9 @@ import {
   deletePointThunk,
   getPointsThunk,
 } from '../../store/slices/pointsSlice';
+import CONSTANTS from '../../constants';
+
+const { DEFAULT_CENTER_MAP, DEFAULT_ZOOM_MAP, MAP_KEY } = CONSTANTS;
 
 function LocationHandler ({ createPoint }) {
   const [tempMarker, setTempMarker] = useState(null);
@@ -148,23 +151,21 @@ function Map ({ getPoints, points, createPoint, deletePoint }) {
     };
   }, []);
 
-  const center = [47.817702671753224, 35.184226301762976];
-
   const mapUrl = () => {
     switch (language) {
       case 'uk':
         return 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
       case 'en':
-        return 'https://api.maptiler.com/maps/streets/256/{z}/{x}/{y}.png?key=Pjdz3Qkxjjbu2dSH1vBE';
+        return `https://api.maptiler.com/maps/streets/256/{z}/{x}/{y}.png?key=${MAP_KEY}`;
       default:
-        return 'https://api.maptiler.com/maps/streets/256/{z}/{x}/{y}.png?key=Pjdz3Qkxjjbu2dSH1vBE';
+        return `https://api.maptiler.com/maps/streets/256/{z}/{x}/{y}.png?key=${MAP_KEY}`;
     }
   };
 
   return (
     <MapContainer
-      center={center}
-      zoom={30}
+      center={DEFAULT_CENTER_MAP}
+      zoom={DEFAULT_ZOOM_MAP}
       scrollWheelZoom={false}
       style={{ height: '500px' }}
     >
