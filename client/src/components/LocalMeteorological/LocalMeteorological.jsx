@@ -67,7 +67,7 @@ function LocalMeteorological ({
       <div className={styles.weatherItemContainer}>
         <span className={styles.weatherItemTitle}>{t('solarRadiation')}: </span>
         <span className={styles.weatherItemData}>
-          <span>{uv_index * 25} </span>
+          <span>{(uv_index * 25).toFixed(2)} </span>
           <span>{t('solarRadiationUnit')}</span>
         </span>
       </div>
