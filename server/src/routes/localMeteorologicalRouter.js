@@ -8,4 +8,9 @@ localMeteorological.get(
   localMeteorologicalController.getLocalMeteorologicalData
 );
 
+localMeteorological.post(
+  '/',
+  localMeteorologicalController.addLocalMeteorologicalDataToBD
+);
+
 module.exports = localMeteorological;
