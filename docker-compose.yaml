@@ -1,0 +1,96 @@
+services:
+
+  client:
+    build:
+      context: ./client
+
+    environment:
+      NODE_ENV: development
+    depends_on:
+      - server
+    volumes:
+      - ./client:/client
+      - /client/node_modules
+    ports:
+      - "5000:3000"
+      
+  server:
+    build:
+      context: ./server
+
+    environment:
+      NODE_ENV: development
+    ports:
+      - "3000:3000"
+    depends_on:
+      - homeassistant
+      # - mariadb
+      - mongodb
+    volumes:
+      - ./var/www/html/images:/var/www/html/images
+      - ./server:/server
+      - /server/node_modules
+
+  homeassistant:
+    container_name: homeassistant
+    image: ghcr.io/home-assistant/home-assistant:stable
+    volumes:
+      - ./config:/config
+      - /etc/localtime:/etc/localtime:ro
+    environment:
+      - TZ=Europe/Kyiv
+    restart: unless-stopped
+    ports:
+      - "8123:8123"
+
+  mongodb:
+    image: mongo:6.0.11
+    container_name: mongodb
+    ports:
+     - "54321:27017"
+
+  api:
+    container_name: Chatbot-backend-local
+    build:
+      context: ./chatBot
+      dockerfile: Dockerfile
+    restart: always
+    volumes:
+      - ./chatBot/:/var/www/html
+      - ./chatBot/docker-compose/nginx/default.conf:/etc/nginx/sites-available/default
+      - ./chatBot/docker-compose/nginx/default.conf:/etc/nginx/sites-enabled/default
+      - ./chatBot/docker-compose/crontab/crontab:/etc/crontab
+      - ./chatBot/docker-compose/php-fpm/docker.conf:/usr/local/etc/php-fpm.d/docker.conf
+      - ./chatBot/docker-compose/supervisor/horizon.conf:/etc/supervisor/conf.d/horizon.conf
+    depends_on:
+      - mysql
+    networks:
+      - internal_proxy
+    ports:
+      - 8000:80
+
+  mysql:
+    image: mysql:8.0
+    container_name: chatbot-db-local
+    restart: unless-stopped
+    volumes:
+      - ./chatBot/docker-compose/mysql/database:/var/lib/mysql
+      - ./chatBot/docker-compose/mysql/dump:/docker-entrypoint-initdb.d
+    command: --default-authentication-plugin=mysql_native_password --sort_buffer_size=256M --max_allowed_packet=32505856
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      SERVICE_TAGS: prod
+      SERVICE_NAME: mysql
+    networks:
+      - internal_proxy
+    ports:
+      - 3306:3306
+
+networks:
+  internal_proxy:
+
+volumes:
+  server-dev:
