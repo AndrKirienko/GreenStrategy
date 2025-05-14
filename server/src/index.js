@@ -3,7 +3,7 @@ require('dotenv').config();
 const app = require('./app');
 const createDBConnection = require('./db');
 require('./models');
-require('./utils/saveLocalMeteorologicalData');
+require('./utils/saveMeteorologicalData');
 
 const PORT = process.env.PORT || 3000;
 
