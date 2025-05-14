@@ -12,8 +12,5 @@ const Schema = new mongoose.Schema({
   lastUpdated: Date,
 });
 
-const LocalMeteorologicalData = mongoose.model(
-  'LocalMeteorologicalData',
-  Schema
-);
-module.exports = LocalMeteorologicalData;
+const LocalMeteorological = mongoose.model('LocalMeteorological', Schema);
+module.exports = LocalMeteorological;

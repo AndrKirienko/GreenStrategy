@@ -1,5 +1,5 @@
 const CONSTANTS = require('../constants');
-const { LocalMeteorologicalData } = require('../models');
+const { LocalMeteorological } = require('../models');
 
 const { TOKEN } = CONSTANTS;
 
@@ -86,7 +86,7 @@ module.exports.addLocalMeteorologicalDataToBD = async (req, res, next) => {
 
     const formattedDate = new Date(last_updated.replace(/\.\d{6}/, ''));
 
-    const entry = new LocalMeteorologicalData({
+    const entry = new LocalMeteorological({
       state,
       temperature,
       windSpeed: wind_speed,
