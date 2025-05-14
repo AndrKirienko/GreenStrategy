@@ -1,7 +1,10 @@
 const CONSTANTS = require('../constants');
 const { LocalMeteorological } = require('../models');
 
-const { TOKEN } = CONSTANTS;
+const {
+  TOKEN,
+  PERIOD: { SEVEN_DAYS, SEVEN_LATEST, THIRTY_DAYS },
+} = CONSTANTS;
 
 module.exports.getLocalMeteorologicalData = async (req, res, next) => {
   try {
@@ -104,5 +107,58 @@ module.exports.addLocalMeteorologicalDataToBD = async (req, res, next) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Local Meteorological request error' });
+  }
+};
+
+module.exports.getLocalMeteorologicalDataByPeriod = async (req, res, next) => {
+  try {
+    const { period } = req.params;
+
+    let data;
+
+    switch (period) {
+      case SEVEN_LATEST:
+        data = await LocalMeteorological.find()
+          .sort({ lastUpdated: -1 })
+          .limit(7);
+        break;
+
+      case SEVEN_DAYS:
+      case THIRTY_DAYS: {
+        const days = period === SEVEN_DAYS ? 7 : 30;
+        const fromDate = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+
+        data = await LocalMeteorological.aggregate([
+          { $match: { lastUpdated: { $gte: fromDate } } },
+          {
+            $group: {
+              _id: {
+                month: { $month: '$lastUpdated' },
+                day: { $dayOfMonth: '$lastUpdated' },
+              },
+              temperature: { $avg: '$temperature' },
+              windSpeed: { $avg: '$windSpeed' },
+              windBearing: { $avg: '$windBearing' },
+              cloudCoverage: { $avg: '$cloudCoverage' },
+              solarRadiation: { $avg: '$solarRadiation' },
+              dewPoint: { $avg: '$dewPoint' },
+              pressure: { $avg: '$pressure' },
+            },
+          },
+          { $sort: { '_id.month': -1, '_id.day': -1 } },
+          { $limit: days },
+          { $sort: { '_id.month': 1, '_id.day': 1 } },
+        ]);
+        break;
+      }
+
+      default:
+        return res.status(400).json({ error: 'Invalid period parameter' });
+    }
+
+    res.status(200).json(data);
+  } catch (err) {
+    console.error('Error fetching meteorological data:', err);
+    res.status(500).json({ error: 'Server error' });
   }
 };
