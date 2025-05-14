@@ -12,3 +12,4 @@
 **server/public/*
 *server/public/*
 .qodo
+/.env

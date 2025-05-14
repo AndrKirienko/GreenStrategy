@@ -50,7 +50,7 @@ services:
      - "54321:27017"
 
   api:
-    container_name: Chatbot-backend-local
+    container_name: chatbot-backend-local
     build:
       context: ./chatBot
       dockerfile: Dockerfile
