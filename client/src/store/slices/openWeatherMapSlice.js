@@ -7,6 +7,7 @@ const initialState = {
   isFetching: false,
   error: null,
   openWeatherMapData: [],
+  openWeatherMapDataByPeriod: [],
 };
 
 export const getOpenWeatherMapThunk = createAsyncThunk(
@@ -16,6 +17,18 @@ export const getOpenWeatherMapThunk = createAsyncThunk(
       const {
         data: { data },
       } = await httpApi.getOpenWeatherMapData();
+      return data;
+    } catch (error) {
+      return rejectWithValue(error);
+    }
+  }
+);
+
+export const getOpenWeatherMapDataByPeriodThunk = createAsyncThunk(
+  `${OPEN_WEATHER_MAP_NAME}/getByPeriod`,
+  async (payload, { rejectWithValue }) => {
+    try {
+      const { data } = await httpApi.getOpenWeatherMapDataByPeriod(payload);
       return data;
     } catch (error) {
       return rejectWithValue(error);
@@ -40,6 +53,24 @@ const openWeatherMapSlice = createSlice({
       state.isFetching = false;
       state.error = payload;
     });
+    builder.addCase(getOpenWeatherMapDataByPeriodThunk.pending, state => {
+      state.isFetching = true;
+      state.error = null;
+    });
+    builder.addCase(
+      getOpenWeatherMapDataByPeriodThunk.fulfilled,
+      (state, { payload }) => {
+        state.isFetching = false;
+        state.openWeatherMapDataByPeriod = payload;
+      }
+    );
+    builder.addCase(
+      getOpenWeatherMapDataByPeriodThunk.rejected,
+      (state, { payload }) => {
+        state.isFetching = false;
+        state.error = payload;
+      }
+    );
   },
 });
 

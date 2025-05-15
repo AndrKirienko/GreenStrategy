@@ -156,7 +156,7 @@ module.exports.getLocalMeteorologicalDataByPeriod = async (req, res, next) => {
         return res.status(400).json({ error: 'Invalid period parameter' });
     }
 
-    res.status(200).json(data);
+    res.status(200).send({ data: { data } });
   } catch (err) {
     console.error('Error fetching meteorological data:', err);
     res.status(500).json({ error: 'Server error' });

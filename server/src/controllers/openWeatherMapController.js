@@ -118,7 +118,7 @@ module.exports.getOpenWeatherMapDataByPeriod = async (req, res, next) => {
         return res.status(400).json({ error: 'Invalid period parameter' });
     }
 
-    res.status(200).json(data);
+    res.status(200).send({ data: data });
   } catch (err) {
     console.error('Error fetching OpenWeatherMap data:', err);
     res.status(500).json({ error: 'Server error' });

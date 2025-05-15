@@ -29,7 +29,9 @@ function GreenStrategyPage () {
         <LocalMeteorological />
         <OpenWeatherMap />
       </div>
-      <div>{/* <Graphs /> */}</div>
+      <div>
+        <Graphs />
+      </div>
       <div>
         <Maps />
       </div>

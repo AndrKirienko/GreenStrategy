@@ -7,6 +7,7 @@ const initialState = {
   isFetching: false,
   error: null,
   localMeteorologicalData: [],
+  localMeteorologicalDataByPeriod: [],
 };
 
 export const getLocalMeteorologicalThunk = createAsyncThunk(
@@ -16,6 +17,20 @@ export const getLocalMeteorologicalThunk = createAsyncThunk(
       const {
         data: { data },
       } = await httpApi.getLocalMeteorologicalData();
+      return data;
+    } catch (error) {
+      return rejectWithValue(error);
+    }
+  }
+);
+
+export const getLocalMeteorologicalDataByPeriodThunk = createAsyncThunk(
+  `${LOCAL_METEOROLOGICAL_SLICE_NAME}/getByPeriod`,
+  async (payload, { rejectWithValue }) => {
+    try {
+      const {
+        data: { data },
+      } = await httpApi.getLocalMeteorologicalDataByPeriod(payload);
       return data;
     } catch (error) {
       return rejectWithValue(error);
@@ -41,6 +56,24 @@ const localMeteorologicalSlice = createSlice({
     );
     builder.addCase(
       getLocalMeteorologicalThunk.rejected,
+      (state, { payload }) => {
+        state.isFetching = false;
+        state.error = payload;
+      }
+    );
+    builder.addCase(getLocalMeteorologicalDataByPeriodThunk.pending, state => {
+      state.isFetching = true;
+      state.error = null;
+    });
+    builder.addCase(
+      getLocalMeteorologicalDataByPeriodThunk.fulfilled,
+      (state, { payload }) => {
+        state.isFetching = false;
+        state.localMeteorologicalDataByPeriod = payload;
+      }
+    );
+    builder.addCase(
+      getLocalMeteorologicalDataByPeriodThunk.rejected,
       (state, { payload }) => {
         state.isFetching = false;
         state.error = payload;

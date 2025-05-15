@@ -66,6 +66,8 @@ const resources = {
       smoke: 'Smoke',
       mist: 'Mist',
       thunderstorm: 'Thunderstorm with rain',
+      openWeatherMap: 'OpenWeatherMap',
+      local: 'Local',
     },
   },
   uk: {
@@ -131,6 +133,8 @@ const resources = {
       smoke: 'Дим',
       mist: 'Імла',
       thunderstorm: 'Гроза з дощем',
+      local: 'Місцево',
+      openWeatherMap: 'OpenWeatherMap',
     },
   },
 };
