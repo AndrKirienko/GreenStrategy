@@ -21,24 +21,4 @@ class Work extends Model
         'en_description',
         'url',
     ];
-
-    /**
-     * Get the name based on current locale.
-     *
-     * @return string
-     */
-    public function getNameAttribute(): string
-    {
-        return app()->getLocale() === 'uk' ? $this->ua_name : $this->en_name;
-    }
-
-    /**
-     * Get the description based on current locale.
-     *
-     * @return string
-     */
-    public function getDescriptionAttribute(): string
-    {
-        return app()->getLocale() === 'uk' ? $this->ua_description : $this->en_description;
-    }
 }

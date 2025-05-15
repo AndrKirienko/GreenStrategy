@@ -51,4 +51,6 @@ COPY . .
 
 EXPOSE 80
 
+RUN npm install && npm run prod
+
 ENTRYPOINT ["/var/www/entrypoint.sh"]
