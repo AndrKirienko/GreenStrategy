@@ -11,7 +11,7 @@ class StoreWorkRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,8 +24,8 @@ class StoreWorkRequest extends FormRequest
         return [
             'ua_name' => 'required|string',
             'en_name' => 'required|string',
-            'ua_description' => 'required|text',
-            'en_description' => 'required|text',
+            'ua_description' => 'required|string',
+            'en_description' => 'required|string',
             'url' => 'required|string',
         ];
     }

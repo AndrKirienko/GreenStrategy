@@ -3,9 +3,9 @@
 namespace App\Providers;
 
 use App\Services\Auth\Classes\AuthService;
-use App\Services\Auth\Classes\WorkService;
 use App\Services\Auth\Interfaces\AuthServiceInterface;
-use App\Services\Auth\Interfaces\WorkServiceInterface;
+use App\Services\Work\Classes\WorkService;
+use App\Services\Work\Interfaces\WorkServiceInterface;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
