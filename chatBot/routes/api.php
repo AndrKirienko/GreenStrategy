@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ButtonController;
 use App\Http\Controllers\WorkController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -19,8 +20,10 @@ use Illuminate\Support\Facades\Route;
 Route::post('/login', [AuthController::class, 'login'])->name('login');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-
+Route::get('/menu', [ButtonController::class, 'getMenus'])->name('getMenus');
 
 Route::group(['middleware' => 'auth:sanctum', 'as' => 'api.'], function () {
     Route::resource('works', WorkController::class)->except(['create', 'edit']);
+    Route::resource('buttons', ButtonController::class)->except(['create', 'edit']);
 });
+
