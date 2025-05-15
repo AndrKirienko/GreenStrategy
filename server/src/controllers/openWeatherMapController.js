@@ -1,7 +1,10 @@
 const CONSTANT = require('../constants');
 const { OpenWeatherMap } = require('../models');
 
-const { OPENWEATHER_API_KEY } = CONSTANT;
+const {
+  OPENWEATHER_API_KEY,
+  PERIOD: { SEVEN_DAYS, SEVEN_LATEST, THIRTY_DAYS },
+} = CONSTANT;
 
 module.exports.getOpenWeatherMapData = async (req, res, next) => {
   try {
@@ -66,5 +69,58 @@ module.exports.addOpenWeatherMapDataToDB = async (req, res, next) => {
     res
       .status(500)
       .json({ error: 'OpenWeather API request error', details: err.message });
+  }
+};
+
+module.exports.getOpenWeatherMapDataByPeriod = async (req, res, next) => {
+  try {
+    const { period } = req.params;
+
+    let data;
+
+    switch (period) {
+      case SEVEN_LATEST:
+        data = await OpenWeatherMap.find().sort({ lastUpdated: -1 }).limit(7);
+        break;
+
+      case SEVEN_DAYS:
+      case THIRTY_DAYS: {
+        const days = period === SEVEN_DAYS ? 7 : 30;
+        const fromDate = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+
+        data = await OpenWeatherMap.aggregate([
+          { $match: { lastUpdated: { $gte: fromDate } } },
+          {
+            $group: {
+              _id: {
+                month: { $month: '$lastUpdated' },
+                day: { $dayOfMonth: '$lastUpdated' },
+              },
+              temperature: { $avg: '$temperature' },
+              windSpeed: { $avg: '$windSpeed' },
+              windBearing: { $avg: '$windBearing' },
+              cloudCoverage: { $avg: '$cloudCoverage' },
+              pressure: { $avg: '$pressure' },
+              pressureAtGroundLevel: { $avg: '$pressureAtGroundLevel' },
+              pressureAtSeaLevel: { $avg: '$pressureAtSeaLevel' },
+              humidity: { $avg: '$humidity' },
+              visibility: { $avg: '$visibility' },
+            },
+          },
+          { $sort: { '_id.month': -1, '_id.day': -1 } },
+          { $limit: days },
+          { $sort: { '_id.month': 1, '_id.day': 1 } },
+        ]);
+        break;
+      }
+
+      default:
+        return res.status(400).json({ error: 'Invalid period parameter' });
+    }
+
+    res.status(200).json(data);
+  } catch (err) {
+    console.error('Error fetching OpenWeatherMap data:', err);
+    res.status(500).json({ error: 'Server error' });
   }
 };
