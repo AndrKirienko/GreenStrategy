@@ -15,6 +15,8 @@ mongoose
 
 const db = {};
 db.Point = require('./Point');
+db.LocalMeteorological = require('./LocalMeteorological');
+db.OpenWeatherMap = require('./OpenWeatherMap');
 db.mongoose = mongoose;
 
 module.exports = db;

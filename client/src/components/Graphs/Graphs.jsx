@@ -1,139 +1,179 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { Line, Bar, Doughnut } from 'react-chartjs-2';
+import React, { useEffect } from 'react';
+import { v4 as uuidv4 } from 'uuid';
+import { Line } from 'react-chartjs-2';
+import { connect } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import {
   Chart as ChartJS,
-  BarElement,
   CategoryScale,
   LinearScale,
   Tooltip,
   Legend,
-  ArcElement,
   Title,
   PointElement,
   LineElement,
 } from 'chart.js';
 import styles from './Graphs.module.sass';
+import CONSTANTS from './../../constants';
+import { getLocalMeteorologicalDataByPeriodThunk } from '../../store/slices/localMeteorologicalSlice';
+import { getOpenWeatherMapDataByPeriodThunk } from '../../store/slices/openWeatherMapSlice';
 
 ChartJS.register(
-  ArcElement,
-  BarElement,
   CategoryScale,
   LinearScale,
+  PointElement,
+  LineElement,
   Tooltip,
   Legend,
-  Title,
-  PointElement,
-  LineElement
+  Title
 );
 
-function Graphs () {
-  const chartRef = useRef(null);
-  const [data, setData] = useState({ datasets: [] });
+const {
+  PERIOD: { THIRTY_DAYS },
+} = CONSTANTS;
+
+const parametersToCompare = [
+  'temperature',
+  'windSpeed',
+  'windBearing',
+  'cloudCoverage',
+  'pressure',
+];
+
+const formatDateArray = (data = []) =>
+  data.map(item => {
+    const day = String(item._id?.day).padStart(2, '0');
+    const month = String(item._id?.month).padStart(2, '0');
+    return `${day}.${month}`;
+  });
+
+const createDataset = ({ id, data, label, color }) => ({
+  id,
+  label,
+  data,
+  borderColor: color,
+  backgroundColor: color,
+  pointHoverRadius: 5,
+  cubicInterpolationMode: 'monotone',
+  tension: 0.3,
+});
+
+const LineChart = ({ title, localData, openData, labels, t }) => (
+  <div className={styles.chartBlock}>
+    <Line
+      data={{
+        labels,
+        datasets: [
+          createDataset({
+            id: uuidv4(),
+            label: t('local'),
+            data: localData,
+            color: '#18bcf2',
+          }),
+          createDataset({
+            id: uuidv4(),
+            label: t('openWeatherMap'),
+            data: openData,
+            color: '#eb6e4b',
+          }),
+        ],
+      }}
+      options={{
+        responsive: true,
+        plugins: {
+          title: {
+            display: true,
+            text: title,
+            font: {
+              size: 18,
+            },
+            color: '#333',
+          },
+          legend: {
+            position: 'top',
+            labels: {
+              color: '#333',
+            },
+          },
+        },
+        scales: {
+          x: {
+            ticks: { color: '#333' },
+          },
+          y: {
+            ticks: { color: '#333' },
+          },
+        },
+      }}
+    />
+  </div>
+);
+
+function Graphs ({
+  localMeteorologicalDataByPeriod,
+  openWeatherMapDataByPeriod,
+  getLocalMeteorologicalDataByPeriod,
+  getOpenWeatherMapDataByPeriod,
+}) {
+  const { t } = useTranslation();
 
   useEffect(() => {
-    const chart = chartRef.current;
-    if (!chart) return;
+    const fetchData = () => {
+      getLocalMeteorologicalDataByPeriod(THIRTY_DAYS);
+      getOpenWeatherMapDataByPeriod(THIRTY_DAYS);
+    };
 
-    const ctx = chart.ctx;
-    const gradient = ctx.createLinearGradient(0, 0, 0, 400);
-    gradient.addColorStop(0, 'rgba(255, 99, 132, 0.8)');
-    gradient.addColorStop(1, 'rgba(255, 159, 64, 0.2)');
+    fetchData();
 
-    setData({
-      labels: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт'],
-      datasets: [
-        {
-          label: 'Температура (°C)',
-          data: [12, 19, 15, 10, 17],
-          backgroundColor: gradient,
-          borderColor: 'rgba(255, 99, 132, 1)',
-          borderWidth: 1,
-        },
-      ],
-    });
-  }, []);
+    const intervalId = setInterval(fetchData, 24 * 60 * 60 * 1000);
+    return () => clearInterval(intervalId);
+  }, [getLocalMeteorologicalDataByPeriod, getOpenWeatherMapDataByPeriod]);
 
-  const options = {
-    animation: {
-      duration: 5000,
-      easing: 'linear',
-      animateScale: true,
-      animateRotate: true,
-    },
-    borderRadius: 10,
-    hover: {
-      mode: 'nearest',
-      intersect: true,
-      animationDuration: 5000,
-    },
-    responsive: true,
-    plugins: {
-      title: {
-        display: true,
-        text: 'Температура по дням',
-      },
-      legend: {
-        display: true,
-        position: 'top',
-      },
-    },
-  };
+  const local = localMeteorologicalDataByPeriod.data || [];
+  const open = openWeatherMapDataByPeriod.data || [];
+
+  if (!local.length || !open.length) {
+    return <div className={styles.loading}>{t('loading')}...</div>;
+  }
+
+  const labels = formatDateArray(local);
+
+  const comparison = {};
+  parametersToCompare.forEach(param => {
+    comparison[param] = {
+      local: local.map(item => item[param]),
+      open: open.map(item => item[param]),
+    };
+  });
 
   return (
-    <>
-      <Bar ref={chartRef} data={data} options={options} className={styles.g1} />
-      <Line
-        className={styles.g2}
-        data={{
-          labels: ['Jun', 'Jul', 'Aug'],
-          datasets: [
-            {
-              id: 100,
-              label: '',
-              data: [5, 6, 7],
-              label: 'tempHome',
-              borderColor: 'red',
-              backgroundColor: 'red',
-              pointRadius: 6,
-              pointHoverRadius: 8,
-            },
-            {
-              id: 200,
-              label: '',
-              data: [3, 2, 1],
-              label: 'tempOpen',
-              borderColor: 'green',
-              backgroundColor: 'green',
-            },
-          ],
-        }}
-      />
-      <Doughnut
-        className={styles.graph}
-        data={{
-          labels: ['Jun', 'Jul', 'Aug'],
-          datasets: [
-            {
-              id: 100,
-              label: '',
-              data: [5, 6, 7],
-              label: 'tempHome',
-              borderColor: 'red',
-              backgroundColor: 'red',
-            },
-            {
-              id: 200,
-              label: '',
-              data: [3, 2, 1],
-              label: 'tempOpen',
-              borderColor: 'green',
-              backgroundColor: 'green',
-            },
-          ],
-        }}
-      />
-    </>
+    <div className={styles.graphsContainer}>
+      {parametersToCompare.map(param => (
+        <LineChart
+          key={param}
+          title={t(param)}
+          localData={comparison[param].local}
+          openData={comparison[param].open}
+          labels={labels}
+          t={t}
+        />
+      ))}
+    </div>
   );
 }
 
-export default Graphs;
+const mapStateToProps = state => ({
+  localMeteorologicalDataByPeriod:
+    state.localMeteorologicalData.localMeteorologicalDataByPeriod,
+  openWeatherMapDataByPeriod:
+    state.openWeatherMapData.openWeatherMapDataByPeriod,
+});
+
+const mapDispatchToProps = dispatch => ({
+  getLocalMeteorologicalDataByPeriod: payload =>
+    dispatch(getLocalMeteorologicalDataByPeriodThunk(payload)),
+  getOpenWeatherMapDataByPeriod: payload =>
+    dispatch(getOpenWeatherMapDataByPeriodThunk(payload)),
+});
+
+export default connect(mapStateToProps, mapDispatchToProps)(Graphs);

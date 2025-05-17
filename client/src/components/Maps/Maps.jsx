@@ -8,6 +8,8 @@ import {
   useMap,
 } from 'react-leaflet';
 import { connect } from 'react-redux';
+import i18n from 'i18next';
+import { useTranslation } from 'react-i18next';
 import 'leaflet/dist/leaflet.css';
 import styles from './Maps.module.sass';
 import {
@@ -15,11 +17,15 @@ import {
   deletePointThunk,
   getPointsThunk,
 } from '../../store/slices/pointsSlice';
+import CONSTANTS from '../../constants';
+
+const { DEFAULT_CENTER_MAP, DEFAULT_ZOOM_MAP, MAP_KEY } = CONSTANTS;
 
 function LocationHandler ({ createPoint }) {
   const [tempMarker, setTempMarker] = useState(null);
   const [sensor, setSensor] = useState('');
   const [street, setStreet] = useState('');
+  const { t } = useTranslation();
 
   useMapEvents({
     click (e) {
@@ -41,7 +47,7 @@ function LocationHandler ({ createPoint }) {
   const handleSave = async e => {
     e.stopPropagation();
     if (!sensor || !street) {
-      alert('Заповніть всі поля');
+      alert(t('fillInAllFields'));
       return;
     }
     const newPoint = {
@@ -65,28 +71,28 @@ function LocationHandler ({ createPoint }) {
     <Marker position={tempMarker}>
       <Popup>
         <div className={styles.containerPoint}>
-          <p className={styles.titleNewPoint}>Нова точка</p>
+          <p className={styles.titleNewPoint}>{t('newPoint')}</p>
 
           <div className={styles.containerBtnPoint}>
             <input
               className={styles.inputDataPoint}
               type='text'
-              placeholder='Тип датчика'
+              placeholder={t('sensorType')}
               value={sensor}
               onChange={e => setSensor(e.target.value)}
             />
             <input
               className={styles.inputDataPoint}
               type='text'
-              placeholder='Назва вулиці, номер будинку'
+              placeholder={t('street')}
               value={street}
               onChange={e => setStreet(e.target.value)}
             />
             <button className={styles.btnSavePoint} onClick={handleSave}>
-              Зберегти
+              {t('save')}
             </button>
             <button className={styles.btnDontSavePoint} onClick={handleCancel}>
-              Скасувати
+              {t('cancel')}
             </button>
           </div>
         </div>
@@ -97,6 +103,7 @@ function LocationHandler ({ createPoint }) {
 
 function Points ({ deletePoint, points }) {
   const map = useMap();
+  const { t } = useTranslation();
 
   const handleDelete = async id => {
     map.closePopup();
@@ -109,18 +116,18 @@ function Points ({ deletePoint, points }) {
           <Popup>
             <div className={styles.containerSavePoint}>
               <div className={styles.valuePoint}>
-                <p className={styles.titleValuePoint}>Датчик:</p>{' '}
+                <p className={styles.titleValuePoint}>{t('sensorTitle')}:</p>{' '}
                 {marker.sensor}
               </div>
               <div className={styles.valuePoint}>
-                <p className={styles.titleValuePoint}>Вулиця:</p>{' '}
+                <p className={styles.titleValuePoint}>{t('streetTitle')}:</p>{' '}
                 {marker.street}
               </div>
               <button
                 className={styles.btnDontSavePoint}
                 onClick={() => handleDelete(marker._id)}
               >
-                Видалити
+                {t('delete')}
               </button>
             </div>
           </Popup>
@@ -130,21 +137,40 @@ function Points ({ deletePoint, points }) {
   );
 }
 function Map ({ getPoints, points, createPoint, deletePoint }) {
+  const [language, setLanguage] = useState(i18n.language);
+
   useEffect(() => {
     getPoints();
   }, [getPoints]);
 
-  const center = [47.817702671753224, 35.184226301762976];
+  useEffect(() => {
+    const onLanguageChanged = lng => setLanguage(lng);
+    i18n.on('languageChanged', onLanguageChanged);
+    return () => {
+      i18n.off('languageChanged', onLanguageChanged);
+    };
+  }, []);
+
+  const mapUrl = () => {
+    switch (language) {
+      case 'uk':
+        return 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+      case 'en':
+        return `https://api.maptiler.com/maps/streets/256/{z}/{x}/{y}.png?key=${MAP_KEY}`;
+      default:
+        return `https://api.maptiler.com/maps/streets/256/{z}/{x}/{y}.png?key=${MAP_KEY}`;
+    }
+  };
 
   return (
     <MapContainer
-      center={center}
-      zoom={30}
-			scrollWheelZoom={false}
-			className={styles.mapContainer}
-      // style={{ height: '500px', zIndex: '1' }}
+      center={DEFAULT_CENTER_MAP}
+      zoom={DEFAULT_ZOOM_MAP}
+      scrollWheelZoom={false}
+      style={{ height: '500px' }}
     >
-      <TileLayer url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png' />
+      <TileLayer url={mapUrl()} />
+
       <LocationHandler createPoint={createPoint} />
       <Points deletePoint={deletePoint} points={points} />
     </MapContainer>

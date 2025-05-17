@@ -4,6 +4,7 @@ import { Provider } from 'react-redux';
 import App from './App.jsx';
 import './reset.css';
 import store from './store/index.js';
+import './utils/translator.js';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

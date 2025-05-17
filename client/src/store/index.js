@@ -1,11 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit';
-import homeAssistantReducer from './slices/homeAssistantSlice';
+import localMeteorologicalReducer from './slices/localMeteorologicalSlice';
 import openWeatherMapReducer from './slices/openWeatherMapSlice';
 import pointReducer from './slices/pointsSlice';
 
 const store = configureStore({
   reducer: {
-    homeAssistantData: homeAssistantReducer,
+    localMeteorologicalData: localMeteorologicalReducer,
     openWeatherMapData: openWeatherMapReducer,
     points: pointReducer,
   },
