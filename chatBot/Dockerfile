@@ -2,12 +2,6 @@ FROM php:8.3-fpm
 
 # Install dependencies
 RUN apt-get update && apt-get install -y \
-    nginx \
-    supervisor \
-    cron \
-    git \
-    curl \
-    unzip \
     build-essential \
     libpng-dev \
     libjpeg62-turbo-dev \
@@ -17,16 +11,23 @@ RUN apt-get update && apt-get install -y \
     jpegoptim optipng pngquant gifsicle \
     nano \
     vim \
+    unzip \
+    git \
+    curl \
+    nginx \
     libzip-dev \
     htop \
     mc
 
-RUN apt update && apt install npm -y
+RUN apt update
 
 RUN pecl update-channels
+RUN pecl install redis
 
 # Install extensions
 RUN docker-php-ext-install pdo_mysql mysqli exif pcntl bcmath gd zip
+
+RUN docker-php-ext-enable redis
 
 # Clear cache
 RUN apt-get clean && rm -rf /var/lib/apt/lists/*
@@ -34,15 +35,13 @@ RUN apt-get clean && rm -rf /var/lib/apt/lists/*
 # Install composer
 COPY --from=composer/composer:latest /usr/bin/composer /usr/bin/composer
 
-RUN mkdir -p /var/log/php-fpm /var/log/supervisor /var/log/nginx
+RUN mkdir -p /var/log/php-fpm /var/log/nginx
 
-COPY docker-compose/entrypoint.sh /var/www/entrypoint.sh
+COPY ./docker-compose/entrypoint.sh /var/www/entrypoint.sh
 RUN chmod +x /var/www/entrypoint.sh
 
-COPY docker-compose/nginx/default.conf /etc/nginx/sites-available/default
-COPY docker-compose/crontab/crontab /etc/crontab
-COPY docker-compose/php-fpm/docker.conf /usr/local/etc/php-fpm.d/docker.conf
-COPY docker-compose/supervisor/horizon.conf /etc/supervisor/conf.d/horizon.conf
+COPY ./docker-compose/nginx/default.conf /etc/nginx/sites-available/default
+COPY ./docker-compose/php-fpm/docker.conf /usr/local/etc/php-fpm.d/docker.conf
 
 # Set working directory
 WORKDIR /var/www/html
@@ -50,7 +49,5 @@ WORKDIR /var/www/html
 COPY . .
 
 EXPOSE 80
-
-RUN npm install && npm run prod
 
 ENTRYPOINT ["/var/www/entrypoint.sh"]
