@@ -15,6 +15,7 @@ class Work extends Model
      * @var array<string>
      */
     protected $fillable = [
+        'tag',
         'ua_name',
         'en_name',
         'ua_description',

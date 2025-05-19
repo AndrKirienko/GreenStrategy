@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Work;
 
+use App\Enums\TagEnum;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreWorkRequest extends FormRequest
 {
@@ -22,6 +24,11 @@ class StoreWorkRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'tag' => [
+                'required',
+                'integer',
+                Rule::in(array_column(TagEnum::cases(), 'value')),
+            ],
             'ua_name' => 'required|string',
             'en_name' => 'required|string',
             'ua_description' => 'required|string',

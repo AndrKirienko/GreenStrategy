@@ -53,6 +53,10 @@ class WorkService implements WorkServiceInterface
             $this->applySearch($query, $filters['search'], $locale);
         }
 
+        if (!empty($filters['tag'])) {
+            $query->where('tag', (int) $filters['tag']);
+        }
+
         if ($locale) {
             $query->select([
                 'id',
