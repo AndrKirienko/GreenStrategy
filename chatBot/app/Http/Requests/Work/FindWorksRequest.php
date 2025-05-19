@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Work;
 
+use App\Enums\TagEnum;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class FindWorksRequest extends FormRequest
 {
@@ -22,6 +24,11 @@ class FindWorksRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'tag' => [
+                'nullable',
+                'integer',
+                Rule::in(array_column(TagEnum::cases(), 'value')),
+            ],
             'locale' => 'nullable|string',
             'per_page' => 'nullable|integer',
             'search' => 'nullable|string',

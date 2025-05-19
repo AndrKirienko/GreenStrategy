@@ -17,12 +17,14 @@ class Button extends Model
         'parent_id',
     ];
 
+    protected $hidden = ['created_at', 'updated_at'];
+
     /**
      * Рекурсивное отношение для получения всех потомков.
      */
     public function children(): HasMany
     {
-        return $this->hasMany(Button::class, 'parent_id')->with('children');
+        return $this->hasMany(Button::class, 'parent_id');
     }
 
     /**

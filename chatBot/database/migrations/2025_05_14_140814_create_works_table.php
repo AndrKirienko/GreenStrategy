@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('works', function (Blueprint $table) {
             $table->id();
+            $table->string('tag');
             $table->string('ua_name');
             $table->string('en_name');
             $table->text('ua_description');

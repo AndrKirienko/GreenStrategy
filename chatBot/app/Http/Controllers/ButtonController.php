@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Faq\GetChildrenRequest;
+use App\Http\Requests\Faq\GetMenusRequest;
 use App\Http\Requests\Menu\StoreButtonRequest;
 use App\Http\Requests\Menu\UpdateButtonRequest;
 use App\Models\Button;
@@ -13,11 +15,38 @@ class ButtonController extends Controller
     /**
      * @return JsonResponse
      */
-    public function getMenus(): JsonResponse
+    public function getMenus(GetMenusRequest $request): JsonResponse
     {
-        $rootButtons = Button::whereNull('parent_id')->with('children')->get();
+        $locale = $request->get('locale', 'uk');
 
-        return response()->json($rootButtons);
+        $rootButtons = Button::whereNull('parent_id')->get();
+
+        $localizedButtons = $rootButtons->map(function ($button) use ($locale) {
+            return [
+                'id' => $button->id,
+                'name' => $locale === 'uk' ? $button->ua_title : $button->en_title,
+                'description' => $locale === 'uk' ? $button->ua_description : $button->en_description,
+                'url' => $button->url,
+            ];
+        });
+
+        return response()->json($localizedButtons);
+    }
+
+    public function getChildren(GetChildrenRequest $request, Button $button): JsonResponse
+    {
+        $locale = $request->get('locale', 'uk');
+
+        $children = $button->children->map(function ($child) use ($locale) {
+            return [
+                'id' => $child->id,
+                'name' => $locale === 'uk' ? $child->ua_title : $child->en_title,
+                'description' => $locale === 'uk' ? $child->ua_description : $child->en_description,
+                'url' => $child->url,
+            ];
+        });
+
+        return response()->json($children);
     }
 
     /**
@@ -44,7 +73,7 @@ class ButtonController extends Controller
      */
     public function show(Button $button)
     {
-        return response()->json($button);
+        return response()->json($button->load('children'));
     }
 
 
