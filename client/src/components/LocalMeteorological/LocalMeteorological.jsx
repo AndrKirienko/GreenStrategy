@@ -15,6 +15,15 @@ function LocalMeteorological ({
     getLocalMeteorologicalData();
   }, []);
 
+  if (localMeteorologicalData.length === 0)
+    return (
+      <>
+        <section className={styles.weatherContainer}>
+          <h2 className={styles.weatherTitle}>OpenWeatherMap</h2>
+          <p className={styles.notFoundData}>{t('dataNotFound')}</p>
+        </section>
+      </>
+    );
   const {
     state,
     last_updated = null,
@@ -34,7 +43,7 @@ function LocalMeteorological ({
       <h2 className={styles.weatherTitle}>
         {t('localTitle')}
         <p className={styles.weatherState}>
-          <StateWeather state={state} />
+          <StateWeather state={state} isTitle={true} />
         </p>
       </h2>
       <div className={styles.weatherItemContainer}>

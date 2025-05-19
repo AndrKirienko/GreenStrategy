@@ -7,7 +7,7 @@ const initialState = {
   isFetching: false,
   error: null,
   localMeteorologicalData: [],
-  localMeteorologicalDataByPeriod: [],
+  localMeteorologicalDataByPeriod: {},
 };
 
 export const getLocalMeteorologicalThunk = createAsyncThunk(
@@ -67,9 +67,10 @@ const localMeteorologicalSlice = createSlice({
     });
     builder.addCase(
       getLocalMeteorologicalDataByPeriodThunk.fulfilled,
-      (state, { payload }) => {
+      (state, { payload, meta }) => {
         state.isFetching = false;
-        state.localMeteorologicalDataByPeriod = payload;
+        const period = meta.arg;
+        state.localMeteorologicalDataByPeriod[period] = payload;
       }
     );
     builder.addCase(

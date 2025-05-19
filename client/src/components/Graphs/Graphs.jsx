@@ -129,7 +129,7 @@ function Graphs ({
     return () => clearInterval(intervalId);
   }, [getLocalMeteorologicalDataByPeriod, getOpenWeatherMapDataByPeriod]);
 
-  const local = localMeteorologicalDataByPeriod.data || [];
+  const local = localMeteorologicalDataByPeriod?.data || [];
   const open = openWeatherMapDataByPeriod.data || [];
 
   if (!local.length || !open.length) {
@@ -164,7 +164,7 @@ function Graphs ({
 
 const mapStateToProps = state => ({
   localMeteorologicalDataByPeriod:
-    state.localMeteorologicalData.localMeteorologicalDataByPeriod,
+    state.localMeteorologicalData.localMeteorologicalDataByPeriod[THIRTY_DAYS],
   openWeatherMapDataByPeriod:
     state.openWeatherMapData.openWeatherMapDataByPeriod,
 });

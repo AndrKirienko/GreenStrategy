@@ -68,6 +68,8 @@ const resources = {
       thunderstorm: 'Thunderstorm with rain',
       openWeatherMap: 'OpenWeatherMap',
       local: 'Local',
+      loading: 'Loading...',
+      lastSevenEntries: 'Last seven entries',
     },
   },
   uk: {
@@ -135,6 +137,8 @@ const resources = {
       thunderstorm: 'Гроза з дощем',
       local: 'Місцево',
       openWeatherMap: 'OpenWeatherMap',
+      loading: 'Завантаження...',
+      lastSevenEntries: 'Останні сім записів',
     },
   },
 };
