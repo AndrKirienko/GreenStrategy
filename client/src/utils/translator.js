@@ -70,6 +70,7 @@ const resources = {
       local: 'Local',
       loading: 'Loading...',
       lastSevenEntries: 'Last seven entries',
+      lastSevenDays: 'Last seven days',
     },
   },
   uk: {
@@ -139,6 +140,7 @@ const resources = {
       openWeatherMap: 'OpenWeatherMap',
       loading: 'Завантаження...',
       lastSevenEntries: 'Останні сім записів',
+      lastSevenDays: 'Останні сім днів',
     },
   },
 };

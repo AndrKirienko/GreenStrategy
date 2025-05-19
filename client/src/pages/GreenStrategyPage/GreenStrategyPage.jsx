@@ -7,6 +7,7 @@ import OpenWeatherMap from '../../components/OpenWeatherMap/OpenWeatherMap';
 import Graphs from '../../components/Graphs/Graphs';
 import Maps from '../../components/Maps/Maps';
 import LastSevenEntries from '../../components/LastSevenEntries/LastSevenEntries';
+import LastSevenDays from '../../components/LastSevenDays/LastSevenDays';
 
 function GreenStrategyPage () {
   const { i18n } = useTranslation();
@@ -31,6 +32,7 @@ function GreenStrategyPage () {
         <OpenWeatherMap />
       </div>
       <LastSevenEntries />
+      <LastSevenDays />
       <div>
         <Graphs />
       </div>
