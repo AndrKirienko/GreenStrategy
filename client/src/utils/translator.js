@@ -75,7 +75,7 @@ const resources = {
   },
   uk: {
     translation: {
-      localTitle: 'Місцеві метеорологічні дані',
+      localTitle: 'Локальні метеорологічні дані',
       temperature: 'Температура',
       temperatureUnit: '°C',
       windSpeed: 'Швидкість вітру',
@@ -136,7 +136,7 @@ const resources = {
       smoke: 'Дим',
       mist: 'Імла',
       thunderstorm: 'Гроза з дощем',
-      local: 'Місцево',
+      local: 'Локально',
       openWeatherMap: 'OpenWeatherMap',
       loading: 'Завантаження...',
       lastSevenEntries: 'Останні сім записів',
