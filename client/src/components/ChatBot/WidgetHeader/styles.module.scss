@@ -1,0 +1,52 @@
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #00CF00;
+    height: 68px;
+
+    &__image {
+        margin-left: 1.5rem;
+        width: 56px;
+        height: 56px;
+    }
+
+    &__btnGroup {
+        display: flex;
+        align-items: center;
+        height: 100%;
+    }
+
+    &__btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        outline: none;
+        padding-left: 1rem;
+        padding-right: 1rem;
+        font-family: 'Montserrat-SemiBold', sans-serif;
+        font-size: 1rem;
+        color: #fff;
+    }
+
+    .active {
+        color: #fff;
+        border-bottom: solid 4px #fff;
+        background-color: #1F1F1F1A;
+        height: 100%;
+    }
+
+    .btnClose {
+        position: absolute;
+        right: -40px;
+        top: -30px;
+    }
+
+    &__btnFlag {
+        padding: 0.5rem;
+        width: 40px;
+        height: 40px;
+        border: 1px solid #FFFFFF;
+        border-radius: 8px;
+    }
+}

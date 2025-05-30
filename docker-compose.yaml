@@ -11,6 +11,8 @@ services:
     volumes:
       - ./client:/client
       - /client/node_modules
+    networks:
+      - chatnet
     ports:
       - "5000:3000"
       
@@ -42,19 +44,6 @@ services:
     restart: unless-stopped
     ports:
       - "8123:8123"
- 
-  # mariadb:
-  #   image: mariadb:latest
-  #   restart: unless-stopped
-  #   environment:
-  #     MYSQL_ROOT_PASSWORD: rootpassword
-  #     MYSQL_DATABASE: homeassistant
-  #     MYSQL_USER: user
-  #     MYSQL_PASSWORD: password
-  #   volumes:
-  #     - ./mariadb:/var/lib/mysql
-  #   ports:
-  #     - "3306:3306"
 
   mongodb:
     image: mongo:6.0.11
@@ -64,3 +53,7 @@ services:
 
 volumes:
   server-dev:
+
+networks:
+  chatnet:
+    external: true

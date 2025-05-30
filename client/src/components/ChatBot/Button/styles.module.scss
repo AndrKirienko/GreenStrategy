@@ -1,0 +1,33 @@
+.btn {
+    border: none;
+    padding: 1rem;
+    cursor: pointer;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: start;
+    border-radius: 1rem;
+    gap: 10px;
+    transition: all 0.2s ease-in-out;
+    background: white;
+
+    &:hover {
+        box-shadow: 2px 4px 8px 0 rgba(0, 134, 0, 0.2);
+        color: #00CF00;
+
+    }
+
+    &__container {
+        max-width: 446px;
+        display: flex;
+        gap: 10px;
+        font-family: 'Montserrat-SemiBold', sans-serif;
+        font-size: 1rem;
+    }
+
+    &__id {
+        font-size: 1rem;
+        color: #00CF00;
+    }
+}

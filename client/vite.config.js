@@ -6,6 +6,13 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 3000,
-    host: true,
+    host: '0.0.0.0',
+    proxy: {
+      '/api': {
+        target: 'http://chatbot-backend-local',
+        changeOrigin: true,
+        secure: false,
+      },
+    },
   },
 });

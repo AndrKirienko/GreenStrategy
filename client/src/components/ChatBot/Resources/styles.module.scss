@@ -1,0 +1,93 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.dropdown {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 200px;
+  height: 100%;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: white;
+  font-size: 1rem;
+  cursor: pointer;
+  background-image: url('/src/assets/arrowDown.png');
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 0.75rem;
+
+  &:focus {
+    outline: none;
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+.dropdown::-ms-expand {
+  display: none;
+}
+
+.header {
+  height: 2.5rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.count {
+  font-size: 0.9rem;
+  color: #555;
+  margin-left: 0.5rem;
+}
+
+.searchWrapper {;
+  height: 100%;
+  position: relative;
+  flex: 1;
+
+  svg {
+    position: absolute;
+    margin: 0.5rem 1rem;
+  }
+}
+
+.searchIcon {
+  position: absolute;
+}
+
+.search {
+  background: none;
+  height: 100%;
+  width: 100%;
+  padding: 0.5rem 1rem 0.5rem 3.5rem;
+  border: 1px solid #ffffff;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+
+  &:focus {
+    outline: none;
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
