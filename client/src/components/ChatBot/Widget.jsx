@@ -26,7 +26,7 @@ const Widget = () => {
     };
 
     return (
-        <Box position="absolute" bottom={50} right={50}>
+        <Box position="absolute" bottom={50} right={50} sx={{ zIndex: 9999 }}>
             {isOpen ? (
                 <Box
                     sx={{
@@ -37,6 +37,7 @@ const Widget = () => {
                         bgcolor: "#D7E3D7",
                         display: "flex",
                         flexDirection: "column",
+                        zIndex: 9999
                     }}
                 >
                     <WidgetHeader
