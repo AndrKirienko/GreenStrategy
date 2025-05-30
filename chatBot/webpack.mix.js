@@ -12,6 +12,8 @@ const mix = require('laravel-mix');
  */
 
 mix.js('resources/js/app.js', 'public/js')
-    .postCss('resources/css/app.css', 'public/css', [
-        //
-    ]);
+    .sass('resources/scss/style.scss', 'public/css');
+
+mix.copyDirectory('resources/img', 'public/img');
+mix.copyDirectory('resources/fonts', 'public/fonts');
+mix.copy('resources/site.webmanifest', 'public/site.webmanifest');

@@ -13,6 +13,60 @@ class ButtonSeeder extends Seeder
      */
     public function run(): void
     {
+        Button::create([
+            'ua_title' => 'Що таке GreenMetric',
+            'en_title' => 'What is GreenMetric',
+            'ua_description' => 'UI GreenMetric — це щорічний міжнародний рейтинг ефективності університетів у сфері сталого розвитку. Університетам дають бали, що відображають їхні зусилля щодо зменшення екологічного сліду університету та підтримки освіти та досліджень.',
+            'en_description' => 'The UI GreenMetric is an annual international ranking of the sustainability performance of universities. Universities are given a score reflecting their efforts in reducing the ecological footprint of the university and sustainability education and research.',
+            'url' => 'https://en.wikipedia.org/wiki/UI_GreenMetric',
+            'parent_id' => null,
+        ]);
+
+        Button::create([
+            'ua_title' => 'Позиція ЗНТУ в GreenMetric',
+            'en_title' => 'ZNU GreenMetric position',
+            'ua_description' => 'Наразі ми не приймаємо участь в рейтингу GreenMetric, але виконавши план сталого розвитку до 2027, плануємо набрати необхідну кількість екологічних досягнень для прийнятя участі в конкурсі',
+            'en_description' => 'We are not currently participating in the GreenMetric rating, but after implementing our sustainable development plan by 2027, we plan to gain the necessary number of environmental achievements to participate in the competition.',
+            'url' => 'https://greenmetric.ui.ac.id/rankings/overall-rankings-2024',
+            'parent_id' => null,
+        ]);
+
+        Button::create([
+            'ua_title' => 'Екологічні патенти та досягнення',
+            'en_title' => 'Environmental patents and achievements',
+            'ua_description' => 'Спосіб керування активним фільтром та енергозберігаюча система електроживлення на його основі. Енергозберігаюче керування в системах автоматизованого електропривода та удосконалення оплати електроспоживачів за реактивну енергію',
+            'en_description' => 'Active filter control method and energy-saving power supply system based on it. Energy-saving control in automated electric drive systems and improvement of payment of electricity consumers for reactive energy',
+            'url' => 'https://zp.edu.ua/uploads/reclam_srd.pdf',
+            'parent_id' => null,
+        ]);
+
+        Button::create([
+            'ua_title' => 'Стратегія розвитку Національного університету "Запорізька політехніка" на період 2023-2027 років',
+            'en_title' => 'Development Strategy of the National University "Zaporizhzhia Polytechnic" for the period 2023-2027',
+            'ua_description' => 'Стратегія розвитку Національного університету «Запорізька політехніка» визначає напрямки розвитку Університету на сучасному етапі розвитку суспільства та економіки регіону та країни.',
+            'en_description' => 'The Development Strategy of the National University "Zaporizhzhia Polytechnic" defines the development areas of the University at the current stage of the society and economy development of the region and country.',
+            'url' => 'https://zp.edu.ua/uploads/pubdocs/2025/Nakaz_N61_vid_24.02.25.pdf',
+            'parent_id' => null,
+        ]);
+
+        Button::create([
+            'ua_title' => 'Сертифікація з енергоефективності',
+            'en_title' => 'Energy efficiency certification',
+            'ua_description' => '',
+            'en_description' => '',
+            'url' => 'https://zp.edu.ua/sertyfikaciya-z-energoefektyvnosti',
+            'parent_id' => null,
+        ]);
+
+        Button::create([
+            'ua_title' => 'Міжнародна науково-практична конференція «Бізнес-екосистеми: сталий розвиток 2025»',
+            'en_title' => 'International Scientific and Practical Conference Business Ecosystems: Sustainable Development 2025 (BESD-2025)',
+            'ua_description' => '',
+            'en_description' => '',
+            'url' => 'https://zp.edu.ua/conference-2025-1-1',
+            'parent_id' => null,
+        ]);
+
         $allReports = Button::create([
             'ua_title' => 'Звіти зі сталого розвитку',
             'en_title' => 'Reports',
@@ -117,51 +171,6 @@ class ButtonSeeder extends Seeder
             'en_description' => 'Reporting that everything is Ok, okey, fantastic. Click button to see details',
             'url' => '/report/2025/spring',
             'parent_id' => $reports2025->id,
-        ]);
-
-
-
-
-        $main = Button::create([
-            'ua_title' => 'Меню администратора',
-            'en_title' => 'Admin menu',
-            'url' => null,
-            'parent_id' => null,
-        ]);
-
-        $users = Button::create([
-            'ua_title' => 'Користувачі',
-            'en_title' => 'Users',
-            'ua_description' => 'Опис кнопки користувача',
-            'en_description' => 'User button description',
-            'url' => '/admin/users',
-            'parent_id' => $main->id,
-        ]);
-
-        $settings = Button::create([
-            'ua_title' => 'Налаштування',
-            'en_title' => 'Options',
-            'url' => null,
-            'parent_id' => $main->id,
-        ]);
-
-        // Вложенный уровень
-        Button::create([
-            'ua_title' => 'Користувач 1',
-            'en_title' => 'User 1',
-            'ua_description' => 'Опис кнопки користувача 1',
-            'en_description' => 'User button description 1',
-            'url' => '/admin/settings/general',
-            'parent_id' => $settings->id,
-        ]);
-
-        Button::create([
-            'ua_title' => 'Користувач 2',
-            'en_title' => 'User 2',
-            'ua_description' => 'Опис кнопки користувача 2',
-            'en_description' => 'User button description 2',
-            'url' => '/admin/settings/security',
-            'parent_id' => $settings->id,
         ]);
     }
 }

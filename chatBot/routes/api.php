@@ -18,16 +18,18 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::post('/login', [AuthController::class, 'login'])->name('login');
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/logout', [AuthController::class, 'logout']);
 
 Route::get('/faq', [ButtonController::class, 'getMenus'])->name('getTopMenu');
 Route::get('/faq/{button}', [ButtonController::class, 'getChildren'])->name('getChildMenu');
 
 Route::get('/tags', [TagEnumController::class, 'index']);
 
+Route::get('/works', [WorkController::class, 'index']);
+
 Route::group(['middleware' => 'auth:sanctum', 'as' => 'api.'], function () {
-    Route::resource('works', WorkController::class)->except(['create', 'edit']);
+    Route::resource('works', WorkController::class)->except(['create', 'edit', 'index']);
     Route::resource('buttons', ButtonController::class)->except(['create', 'edit']);
 });
 

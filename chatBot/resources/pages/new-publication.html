@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Вхід в систему адміністрування</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+
+<body>
+<header class="dashboard">
+  <div class="dashboard-header">
+    <div class="dashboard-header__logo">
+      <img src="../img/logo.png" alt="Логотип">
+    </div>
+    <div class="dashboard-header__user">
+      <img src="../img/avatar.png" alt="Аватар" class="dashboard-header__avatar">
+      <div class="dashboard-header__info">
+        <span class="dashboard-header__name">Данило Салій</span>
+        <span class="dashboard-header__email">vashaposhhta@gmail.com</span>
+      </div>
+      <button class="dashboard-header__logout" title="Вихід">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="47" height="47" rx="15.5" fill="white"/>
+          <rect x="0.5" y="0.5" width="47" height="47" rx="15.5" stroke="#C0C0C0"/>
+          <path
+            d="M17 17H24V15H17C15.9 15 15 15.9 15 17V31C15 32.1 15.9 33 17 33H24V31H17V17ZM33 24L29 20V23H21V25H29V28L33 24Z"
+            fill="black"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="container">
+    <h2>Створити Публікацію</h2>
+
+    <form class="create-form" novalidate>
+      <fieldset class="form-section">
+        <div class="form-section__wrapper">
+        <h3>Розділ публікації</h3>
+        <p>
+          В залежності від вибору категорії, ви зможете або не зможете обрати Гет публікації.
+        </p>
+        </div>
+        <div class="form-group" id="category-group">
+          <label class="form-group__label" for="category">Оберіть категорію</label>
+          <div class="select-wrapper">
+            <select id="category" name="category" required>
+              <option value="" disabled selected hidden>Категорія</option>
+              <option value="faq">Часті питання</option>
+              <option value="resources">Академ. ресурси</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group hidden" id="tag-group">
+          <label class="form-group__label" for="tag">Оберіть тег</label>
+          <div class="select-wrapper">
+            <select id="tag" name="tag">
+              <option value="">Тег</option>
+              <option value="news">Новини</option>
+              <option value="report">Звіт</option>
+              <option value="conf">Конференції</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-section">
+        <div class="form-section__wrapper">
+        <h3>Контент публікації</h3>
+        <p>
+          Оберіть, клікніть і заповніть необхідні розділи публікації.
+        </p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-group__label" for="title">Заголовок</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            placeholder="Введіть заголовок"
+            required
+          />
+        </div>
+
+        <div class="form-group checkbox-group hidden" id="link-settings-group">
+          <input
+            type="checkbox"
+            id="show-link-settings"
+            name="showLinkSettings"
+          />
+          <label for="show-link-settings">Показувати параметри посилання</label>
+        </div>
+
+        <div class="form-group checkbox-group" id="show-description-group">
+          <input
+            type="checkbox"
+            id="show-description"
+            name="showDescription"
+          />
+          <label for="show-description">Показувати опис</label>
+        </div>
+
+        <div class="form-group checkbox-group" id="show-button-settings-group">
+          <input
+            type="checkbox"
+            id="show-button-settings"
+            name="showButtonSettings"
+          />
+          <label for="show-button-settings">Показувати параметри кнопки</label>
+        </div>
+      </fieldset>
+
+      <div>
+        <button type="submit" class="button button--width button--2">
+          Створити публікацію
+        </button>
+      </div>
+    </form>
+  </section>
+</main>
+
+
+<script src="/js/app.js"></script>
+</body>
+</html>

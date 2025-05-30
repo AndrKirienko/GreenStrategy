@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Faq\GetChildrenRequest;
 use App\Http\Requests\Faq\GetMenusRequest;
-use App\Http\Requests\Menu\StoreButtonRequest;
-use App\Http\Requests\Menu\UpdateButtonRequest;
+use App\Http\Requests\Button\StoreButtonRequest;
+use App\Http\Requests\Button\UpdateButtonRequest;
 use App\Models\Button;
 use Illuminate\Http\JsonResponse;
 
@@ -21,7 +21,7 @@ class ButtonController extends Controller
 
         $rootButtons = Button::whereNull('parent_id')->get();
 
-        $localizedButtons = $rootButtons->map(function ($button) use ($locale) {
+        $localizedButtons['buttons'] = $rootButtons->map(function ($button) use ($locale) {
             return [
                 'id' => $button->id,
                 'name' => $locale === 'uk' ? $button->ua_title : $button->en_title,
@@ -37,7 +37,7 @@ class ButtonController extends Controller
     {
         $locale = $request->get('locale', 'uk');
 
-        $children = $button->children->map(function ($child) use ($locale) {
+        $children['buttons'] = $button->children->map(function ($child) use ($locale) {
             return [
                 'id' => $child->id,
                 'name' => $locale === 'uk' ? $child->ua_title : $child->en_title,
@@ -45,6 +45,7 @@ class ButtonController extends Controller
                 'url' => $child->url,
             ];
         });
+        $children['parent_id'] = $button->parent_id;
 
         return response()->json($children);
     }
