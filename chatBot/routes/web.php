@@ -1,8 +1,11 @@
 <?php
 
-use App\Models\Button;
+
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\PublicationController;
+use App\Http\Controllers\Admin\WorkController;
 
 /*
 |--------------------------------------------------------------------------
@@ -19,20 +22,11 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/admin', function () {return view('landing.signIn');})->name('admin.signin');
-Route::middleware('auth')->group(function () {
+Route::get('/admin', [AdminController::class, 'signIn'])->name('signin');
 
+Route::group(['prefix' => 'admin', 'middleware' => 'auth', 'as' => 'admin.'], function () {
+    Route::resource('/pubs', PublicationController::class)->except(['show']);
+    Route::resource('/work', WorkController::class)->except(['show']);
 });
 
-Route::get('/admin/pubs', function () {
-    $buttons = Button::all();
-    return view('landing.publications', compact('buttons'));
-})->name('admin.publications');
-
-Route::get('/admin/pubs/edit', function () {
-    return view('landing.newPublication');
-})->name('admin.publications.create');
-
 Auth::routes();
-
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

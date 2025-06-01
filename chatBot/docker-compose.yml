@@ -16,7 +16,6 @@ services:
       - mysql
     networks:
       - internal_proxy
-      - chatnet
     ports:
       - 8000:80
 
@@ -41,7 +40,4 @@ services:
       - 3306:3306
 
 networks:
-    internal_proxy:
-    chatnet:
-        external: true
-
+  internal_proxy:

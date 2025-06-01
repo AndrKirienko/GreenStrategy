@@ -27,7 +27,7 @@ class FindWorksRequest extends FormRequest
             'tag' => [
                 'nullable',
                 'integer',
-                Rule::in(array_column(TagEnum::cases(), 'value')),
+                Rule::enum(TagEnum::class)
             ],
             'locale' => 'nullable|string',
             'per_page' => 'nullable|integer',

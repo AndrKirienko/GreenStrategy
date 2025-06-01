@@ -1,0 +1,14 @@
+{
+    "/js/app.js": "/js/app.js",
+    "/css/style.css": "/css/style.css",
+    "/img/arrow-down.png": "/img/arrow-down.png",
+    "/img/arrowDown.png": "/img/arrowDown.png",
+    "/img/avatar.png": "/img/avatar.png",
+    "/img/logo.png": "/img/logo.png",
+    "/img/searchIcon.svg": "/img/searchIcon.svg",
+    "/fonts/Montserrat-Regular.woff": "/fonts/Montserrat-Regular.woff",
+    "/fonts/Montserrat-Regular.woff2": "/fonts/Montserrat-Regular.woff2",
+    "/fonts/Montserrat-SemiBold.woff": "/fonts/Montserrat-SemiBold.woff",
+    "/fonts/Montserrat-SemiBold.woff2": "/fonts/Montserrat-SemiBold.woff2",
+    "/site.webmanifest": "/site.webmanifest"
+}

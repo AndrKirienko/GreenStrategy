@@ -27,7 +27,7 @@ class StoreWorkRequest extends FormRequest
             'tag' => [
                 'required',
                 'integer',
-                Rule::in(array_column(TagEnum::cases(), 'value')),
+                Rule::enum(TagEnum::class)
             ],
             'ua_name' => 'required|string',
             'en_name' => 'required|string',

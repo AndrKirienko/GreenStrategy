@@ -27,4 +27,13 @@ enum TagEnum: int
     #[EnLabel('Science works')]
     #[UaLabel('Наукові роботи')]
     case WORK = 4;
+
+    /**
+     * @param int $id
+     * @return self|null
+     */
+    public static function getById(int $id): ?self
+    {
+        return self::tryFrom($id);
+    }
 }

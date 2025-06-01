@@ -1,4 +1,4 @@
-@extends('layout.app')
+@extends('layouts.app')
 
 @section('content')
     <main>
@@ -48,30 +48,30 @@
                     <div class="form-group">
                         <label class="form-group__label" for="title-uk">Заголовок (українською)</label>
                         <input
-                            type="text"
-                            id="title-uk"
-                            name="title-uk"
-                            placeholder="Введіть заголовок"
-                            required
+                                type="text"
+                                id="title-uk"
+                                name="title-uk"
+                                placeholder="Введіть заголовок"
+                                required
                         />
                     </div>
 
                     <div class="form-group">
                         <label class="form-group__label" for="title-en">Заголовок (англійською)</label>
                         <input
-                            type="text"
-                            id="title-en"
-                            name="title-en"
-                            placeholder="Enter a title"
-                            required
+                                type="text"
+                                id="title-en"
+                                name="title-en"
+                                placeholder="Enter a title"
+                                required
                         />
                     </div>
 
                     <div class="form-group checkbox-group" id="link-settings-group">
                         <input
-                            type="checkbox"
-                            id="show-link-settings"
-                            name="showLinkSettings"
+                                type="checkbox"
+                                id="show-link-settings"
+                                name="showLinkSettings"
                         />
                         <label for="show-link-settings">Показувати параметри посилання</label>
                     </div>
@@ -80,10 +80,10 @@
                     <div class="form-group hidden" id="link-url-group">
                         <label class="form-group__label" for="link-url">Посилання</label>
                         <input
-                            type="text"
-                            id="link-url"
-                            name="linkUrl"
-                            placeholder="Введіть URL"
+                                type="text"
+                                id="link-url"
+                                name="linkUrl"
+                                placeholder="Введіть URL"
                         />
                     </div>
 
@@ -91,10 +91,10 @@
                     <div class="form-group hidden" id="parent-id-group">
                         <label class="form-group__label" for="parent-id">ID батьківської публікації</label>
                         <input
-                            type="text"
-                            id="parent-id"
-                            name="parentId"
-                            placeholder="Введіть ID батьківської публікації"
+                                type="text"
+                                id="parent-id"
+                                name="parentId"
+                                placeholder="Введіть ID батьківської публікації"
                         />
                     </div>
 
@@ -105,9 +105,11 @@
                     <div class="form-group hidden" id="description-group-uk">
                         <label class="form-group__label" for="description-uk">Опис (українською)</label>
                         <textarea id="description-uk" name="description" rows="5" placeholder="Введіть опис"></textarea>
-                    </div><div class="form-group hidden" id="description-group-en">
+                    </div>
+                    <div class="form-group hidden" id="description-group-en">
                         <label class="form-group__label" for="description-en">Опис (англійською)</label>
-                        <textarea id="description-en" name="description" rows="5" placeholder="Enter a description"></textarea>
+                        <textarea id="description-en" name="description" rows="5"
+                                  placeholder="Enter a description"></textarea>
                     </div>
 
                     <div class="form-group checkbox-group hidden" id="show-button-settings-group">

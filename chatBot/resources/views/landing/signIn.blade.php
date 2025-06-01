@@ -7,35 +7,50 @@
     <link rel="stylesheet" href="{{ mix('css/style.css') }}">
 </head>
 <body>
-    <div class="login-container">
-        <h1 class="login-header">Вхід в систему адміністрування</h1>
-        <p class="login-description">
-            Введіть свою електронну адресу та пароль, щоб отримати доступ до свого облікового запису.
-        </p>
-        <form action="{{ route('login') }}" method="post" class="login-form" novalidate>
-            <div class="form-group" id="group-email">
-                <label for="email">Електронна пошта</label>
-                <input
+<div class="login-container">
+    <h1 class="login-header">Вхід в систему адміністрування</h1>
+    <p class="login-description">
+        Введіть свою електронну адресу та пароль, щоб отримати доступ до свого облікового запису.
+    </p>
+    <form action="/login" method="POST" class="login-form" novalidate>
+        @csrf
+        <div class="form-group" id="group-email">
+            <label for="email">Електронна пошта</label>
+            <input
                     type="email"
                     id="email"
                     name="email"
                     placeholder="vashaposhhta@gmail.com"
                     required
-                />
-            </div>
-            <div class="form-group" id="group-password">
-                <label for="password">Пароль</label>
-                <input
+                    value="{{ old('email') }}"
+            />
+
+            @error('email')
+            <span class="invalid-feedback" role="alert">
+                <strong>{{ $message }}</strong>
+            </span>
+            @enderror
+        </div>
+        <div class="form-group" id="group-password">
+            <label for="password">Пароль</label>
+            <input
                     type="password"
                     id="password"
                     name="password"
                     placeholder="**********"
                     required
-                />
-            </div>
-            <button type="submit" class="button button--width button--100">Увійти</button>
-        </form>
-    </div>
-    <script src="{{ mix('/js/app.js') }}"></script>
+                    value="{{ old('password') }}"
+            />
+
+            @error('password')
+            <span class="invalid-feedback" role="alert">
+                <strong>{{ $message }}</strong>
+            </span>
+            @enderror
+        </div>
+        <button type="submit" class="button button--width button--100">Увійти</button>
+    </form>
+</div>
+<script src="{{ mix('/js/app.js') }}"></script>
 </body>
 </html>

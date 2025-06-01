@@ -27,7 +27,7 @@ class UpdateWorkRequest extends FormRequest
             'tag' => [
                 'nullable',
                 'integer',
-                Rule::in(array_column(TagEnum::cases(), 'value')),
+                Rule::enum(TagEnum::class)
             ],
             'ua_name' => 'nullable|string',
             'en_name' => 'nullable|string',
