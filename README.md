@@ -44,15 +44,6 @@ I implemented the whole weather product myself:
 
 The chatbot/Ecobot work lives on a separate `chat-bot` branch and was added later by another contributor. The weather dashboard on `master` is my implementation.
 
-## Recruiter highlights
-
-- Integration of two independent weather sources into one comparison product
-- Local hardware/station data via Home Assistant, public forecast via OpenWeatherMap
-- Time-series storage and Mongo aggregation for daily averages
-- Scheduled data collection without a separate worker service
-- Geospatial UI for physical sensor locations
-- Dockerized multi-service local environment
-
 ## Run locally
 
 ```bash
